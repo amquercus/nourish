@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nourish">
+<meta name="theme-color" content="#f5f0e4">
+<title>Nourish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#f5f0e4;--panel:#e8efdc;--mint:#d3e4c8;--green:#4e7d52;--green2:#3d6541;--leaf:#8fb487;--line:#d8cfb8;--ink:#1c1915;--brown:#4a3a2c;--soft:#6f6252;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;color-scheme:light;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding:34px 0 10px}
+h1{font:400 clamp(44px,10vw,84px)/1 var(--serif);margin:0;letter-spacing:.01em;color:var(--brown)}
+h1 i{color:var(--green)}
+.deck{font:italic 400 19px var(--serif);color:var(--soft);margin:6px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-top:1px solid var(--brown);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:clamp(18px,6vw,56px);padding:12px 8px;margin-top:20px}
+nav a,nav button{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brown);text-decoration:none;background:none;border:0;cursor:pointer;padding:2px 0;border-bottom:2px solid transparent}
+nav a[aria-current="page"]{color:var(--green2);border-bottom-color:var(--green)}
+nav a:hover,nav button:hover,nav a:focus-visible,nav button:focus-visible{color:var(--green2);outline:none}
+section{padding:40px 0 4px}
+h2{font:500 clamp(28px,5vw,40px)/1.1 var(--serif);margin:0 0 4px;color:var(--brown)}
+.sub{color:var(--soft);margin:0 0 20px;max-width:60ch}
+.panel{background:var(--panel);padding:22px;border-radius:4px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+label{display:block;font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
+input,select{width:100%;font:400 15px var(--sans);color:var(--ink);background:#fbf8ef;border:1px solid var(--line);border-radius:3px;padding:10px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--leaf);border-color:var(--leaf)}
+.wide{grid-column:span 2}
+@media(max-width:520px){.wide{grid-column:1/-1}}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.stat{background:var(--bg);padding:16px;border-radius:3px;border-top:3px solid var(--leaf)}
+.stat small{display:block;font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.stat b{display:block;font:500 34px/1.15 var(--serif);color:var(--brown)}
+.stat span{font-size:13px;color:var(--soft)}
+.sug{margin-top:16px;padding:14px 16px;background:var(--mint);border-radius:3px;font-size:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sug span{flex:1 1 260px}
+.btn{background:var(--green);color:#fff;border:0;border-radius:3px;padding:11px 20px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--green2);outline:none}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:none;color:var(--green2);border:1px solid var(--green)}
+.btn.ghost:hover{background:var(--mint)}
+.day{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.day h2{margin:0;font-size:clamp(22px,4vw,32px);text-align:center;min-width:240px}
+.day .btn{padding:9px 14px}
+.day input{width:auto}
+.energy{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.macros{display:grid;gap:16px}
+.mac .mh{display:flex;align-items:baseline;gap:10px}
+.mac .mh span{font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);flex:1}
+.mac .mh b{font:500 30px/1 var(--serif)}
+.mac .mh em{font:italic 500 22px var(--serif);color:var(--green2);min-width:52px;text-align:right}
+.bar{height:8px;background:#dcd5bf;border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:4px}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 22px;background:#dcd5bf}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-bottom:18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 6px;border-bottom:1px solid var(--brown)}
+td{padding:9px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+.del{background:none;border:0;color:var(--soft);cursor:pointer;font-size:18px;line-height:1}
+.del:hover{color:#8a2c2c}
+.res{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.res span{flex:1;min-width:0}
+.res small{display:block;color:var(--soft)}
+.res input{width:80px}
+.msg{min-height:20px;margin-top:10px;font-size:14px;color:var(--green2)}
+.msg.err{color:#8a2c2c}
+.soft{color:var(--soft)}
+details{margin-top:14px}
+summary{cursor:pointer;font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.charts svg{width:100%;height:auto;display:block}
+.charts h3,h3.h{font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.foot{border-top:1px solid var(--brown);margin-top:56px;padding:18px 0 44px;font-size:11.5px;line-height:1.55;color:var(--soft)}
+.foot h4{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:12px 0 4px;color:var(--brown)}
+.foot p{margin:2px 0}
+.login{max-width:380px;margin:34px auto;padding:28px;background:var(--panel);border-radius:4px}
+.login h2{margin-bottom:8px}
+.login .btn{width:100%;margin-top:18px}
+.login input{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Nour<i>ish</i></h1><p class="deck">Eat well. Move well. Keep track.</p></header>
+</div>
+
+<div class="wrap" id="loginView" hidden>
+<div class="login"><h2>Sign in</h2>
+<label for="em">Email</label><input id="em" type="email" autocomplete="email">
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+<button class="btn" id="loginBtn" type="button">Sign in</button>
+<div class="msg" id="loginMsg" role="status"></div></div>
+</div>
+
+<div id="appView" hidden>
+<nav aria-label="Pages"><a href="#day" id="nDay">Today</a><a href="#garmin" id="nGar">Activity</a><button id="out" type="button">Sign out</button></nav>
+<main class="wrap">
+
+<!-- PAGE 1 -->
+<div id="pgDay">
+<section id="profile">
+<h2>Your body</h2>
+<p class="sub">Enter your details once. They are saved to your account and used for every calculation.</p>
+<div class="panel">
+<div class="fields">
+<div><label for="h">Height (cm)</label><input id="h" type="number" inputmode="decimal" min="100" max="250" step="0.1"></div>
+<div><label for="w">Weight (kg)</label><input id="w" type="number" inputmode="decimal" min="25" max="400" step="0.1"></div>
+<div><label for="a">Age (years)</label><input id="a" type="number" inputmode="numeric" min="14" max="110" step="1"></div>
+<div><label for="sx">Gender</label><select id="sx"><option value="">Choose…</option><option value="female">Female</option><option value="male">Male</option></select></div>
+<div class="wide"><label for="al">Activity level</label><select id="al"></select></div>
+</div>
+<p class="note" id="alDesc"></p>
+<div class="results" id="calcs"></div>
+<div class="sug" id="sug" hidden></div>
+<div class="msg" id="pMsg" role="status"></div>
+</div>
+</section>
+
+<section id="today">
+<div class="day">
+<button class="btn ghost" id="prev" type="button" aria-label="Previous day">‹</button>
+<h2 id="dayLabel"></h2>
+<button class="btn ghost" id="next" type="button" aria-label="Next day">›</button>
+<input type="date" id="dpick" aria-label="Choose a date">
+<button class="btn ghost" id="todayBtn" type="button">Today</button>
+</div>
+<div class="energy" id="energy"></div>
+<div class="panel">
+<div class="legend" id="legend"></div>
+<div class="split" id="split" aria-hidden="true"></div>
+<div class="macros" id="macros"></div>
+</div>
+</section>
+
+<section id="log">
+<h2>Food log</h2>
+<p class="sub">Search a food, enter the grams, and add it to this day. Or enter values yourself.</p>
+<div class="panel">
+<div style="display:flex;gap:10px"><input id="fq" type="search" placeholder="Search foods, e.g. oats, chicken breast" aria-label="Search foods"><button class="btn" id="fgo" type="button" style="white-space:nowrap">Search</button></div>
+<div id="fres"></div>
+<details><summary>Enter manually</summary>
+<div class="fields" style="margin-top:12px">
+<div class="wide"><label for="mn">Name</label><input id="mn"></div>
+<div><label for="mk">Calories</label><input id="mk" type="number" min="0" step="1" inputmode="decimal"></div>
+<div><label for="mp">Protein (g)</label><input id="mp" type="number" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="mc">Carbs (g)</label><input id="mc" type="number" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="mf">Fat (g)</label><input id="mf" type="number" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="mb">Fibre (g)</label><input id="mb" type="number" min="0" step="0.1" inputmode="decimal"></div>
+</div>
+<p style="margin:14px 0 0"><button class="btn" id="madd" type="button">Add to this day</button></p>
+</details>
+<div class="msg" id="fmsg" role="status"></div>
+</div>
+<div class="scroll" style="margin-top:20px"><table id="ftable"></table></div>
+</section>
+
+<div class="foot" id="foot1">
+<h4>Formulas</h4>
+<p>BMI = weight (kg) ÷ height (m)².</p>
+<p>BMR (Mifflin–St Jeor) = 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) + 5 for men, or − 161 for women.</p>
+<p>TDEE = BMR × activity factor ÷ 0.90. The thermic effect of food (TEF) is taken as 10% of TDEE, so TEF = TDEE × 0.10. The activity factors already include some energy for digestion, so treat TDEE as an estimate.</p>
+<p>Calories burned on a day = BMR + TEF (10% of the calories you ate) + active calories from Garmin. With no Garmin data for that day, TDEE is shown instead and marked as an estimate.</p>
+<p>Energy per gram: protein 4 kcal, carbohydrate 4 kcal, fat 9 kcal. Macro percentages are each macro’s share of the day’s macro calories. Fibre target = 14 g per 1,000 kcal of TDEE.</p>
+<h4>Activity levels</h4>
+<div id="alNotes"></div>
+<h4>Activity suggestion</h4>
+<p>From your Garmin data over the last 14 days: average daily steps (under 5,000 sedentary, under 7,500 light, under 12,000 moderate, under 15,000 very active, above that extra active) and exercise minutes per week (under 75, 150, 300, 450, above that). The two are averaged. It is a guide, not a measurement.</p>
+<p>Nutrition values from Open Food Facts are per 100 g and may be incomplete. Check labels you rely on. This site is not medical advice.</p>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="pgGarmin" hidden>
+<section>
+<h2>Activity</h2>
+<p class="sub">Your Garmin statistics: daily movement, workouts and recovery. The last 14 days are shown.</p>
+<div class="results" id="gsum"></div>
+</section>
+<section>
+<div class="charts"><div><h3>Steps per day</h3><div id="chSteps"></div></div><div><h3>Active calories per day</h3><div id="chKcal"></div></div></div>
+</section>
+<section>
+<h2>Daily summary</h2>
+<div class="scroll"><table id="gtable"></table></div>
+</section>
+<section>
+<h2>Workouts</h2>
+<div class="scroll"><table id="atable"></table></div>
+</section>
+<section>
+<h2>Bring in your data</h2>
+<div class="grid2">
+<div class="panel"><h3 class="h">Import workouts (Garmin CSV)</h3>
+<p class="note" style="margin-top:0">On connect.garmin.com open Activities, scroll to load everything you want, then choose Export CSV. Select that file here. Repeat imports are safe: workouts already saved are skipped.</p>
+<p style="margin:12px 0 0"><input type="file" id="csv" accept=".csv,text/csv"></p><div class="msg" id="cMsg" role="status"></div></div>
+<div class="panel"><h3 class="h">Add or correct a day</h3>
+<div class="fields">
+<div class="wide"><label for="gd">Date</label><input id="gd" type="date"></div>
+<div><label for="gs">Steps</label><input id="gs" type="number" min="0" inputmode="numeric"></div>
+<div><label for="gk">Distance (km)</label><input id="gk" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="gak">Active kcal</label><input id="gak" type="number" min="0" inputmode="numeric"></div>
+<div><label for="gtk">Total kcal</label><input id="gtk" type="number" min="0" inputmode="numeric"></div>
+<div><label for="gf">Floors</label><input id="gf" type="number" min="0" inputmode="numeric"></div>
+<div><label for="gi">Intensity min</label><input id="gi" type="number" min="0" inputmode="numeric"></div>
+<div><label for="gh">Resting HR</label><input id="gh" type="number" min="0" inputmode="numeric"></div>
+<div><label for="gsl">Sleep (h)</label><input id="gsl" type="number" min="0" step="0.1" inputmode="decimal"></div>
+</div>
+<p style="margin:14px 0 0"><button class="btn" id="gsave" type="button">Save day</button></p><div class="msg" id="gMsg" role="status"></div></div>
+</div>
+</section>
+<div class="foot"><h4>About the Garmin connection</h4>
+<p>Garmin’s official data API is only open to approved companies, and it cannot be called straight from a web page. This site therefore reads data you import or enter, stored privately in your account. The activity suggestion and calorie figures on the Today page use whatever is saved here.</p></div>
+</div>
+
+</main>
+</div>
+
+<script>
+(function(){
+var SB_URL="https://hvvuttfiifjqypahucxs.supabase.co";
+var SB_KEY="sb_publishable_KcshOHaYXv4ZywHpB8eP3g_wuKoIG6d";
+var TEF=0.10;
+var LEVELS=[
+{k:"sedentary",n:"Sedentary",f:1.2,d:"Desk job or mostly sitting, little or no exercise."},
+{k:"light",n:"Lightly active",f:1.375,d:"Light exercise or sport 1 to 3 days a week, or a job on your feet part of the day."},
+{k:"moderate",n:"Moderately active",f:1.55,d:"Moderate exercise or sport 3 to 5 days a week."},
+{k:"very",n:"Very active",f:1.725,d:"Hard exercise or sport 6 to 7 days a week."},
+{k:"extra",n:"Extra active",f:1.9,d:"Very hard daily exercise, training twice a day, or a physically demanding job."}];
+var SUP="¹²³⁴⁵";
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var r0=function(n){return Math.round(n).toLocaleString("en-GB")};
+var r1=function(n){return(Math.round(n*10)/10).toLocaleString("en-GB")};
+var iso=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+var fromIso=function(s){return new Date(s+"T12:00:00")};
+var shift=function(s,n){var d=fromIso(s);d.setDate(d.getDate()+n);return iso(d)};
+var store;try{localStorage.setItem("_t","1");localStorage.removeItem("_t");store=localStorage}catch(e){var mm={};store={getItem:function(k){return k in mm?mm[k]:null},setItem:function(k,v){mm[k]=v},removeItem:function(k){delete mm[k]}}}
+var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:store}});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)sb.auth.getSession()});
+
+var user=null,profile={height_cm:"",weight_kg:"",age:"",sex:"",activity:""},day=iso(new Date()),foods=[],gdaily={},gacts=[],off=[],saveT=null,timer=null;
+
+function dbErr(e){var m=(e&&e.message)||String(e);
+if(/does not exist|schema cache|permission denied/i.test(m))return m+" — run the setup SQL in Supabase (see the instructions) and reload.";return m}
+function say(sel,t,err){var e=$(sel);e.textContent=t||"";e.className="msg"+(err?" err":"")}
+
+/* ---------- calculations ---------- */
+function calc(){
+var h=+profile.height_cm,w=+profile.weight_kg,a=+profile.age,sx=profile.sex,L=LEVELS.find(function(l){return l.k===profile.activity});
+if(!(h>0&&w>0&&a>0&&sx&&L))return null;
+var bmi=w/Math.pow(h/100,2),bmr=10*w+6.25*h-5*a+(sx==="male"?5:-161),tdee=bmr*L.f/(1-TEF);
+return{bmi:bmi,bmr:bmr,tdee:tdee,L:L}}
+function bmiCat(b){return b<18.5?"Underweight":b<25?"Healthy range":b<30?"Overweight":"Obese"}
+
+function suggest(){
+var days=[];for(var i=0;i<14;i++)days.push(shift(iso(new Date()),-i));
+var steps=days.map(function(d){return gdaily[d]&&gdaily[d].steps}).filter(function(v){return v>0});
+var avgSteps=steps.length>=3?steps.reduce(function(a,b){return a+b},0)/steps.length:null;
+var mins=0,have=false;
+days.forEach(function(d){var g=gdaily[d];if(g&&g.intensity_min!=null){mins+=+g.intensity_min;have=true}});
+if(!have){gacts.forEach(function(a){if(days.indexOf(a.day)>=0){mins+=+a.duration_min||0;have=true}})}
+var wk=have?mins/2:null,idx=[];
+if(avgSteps!=null)idx.push(avgSteps<5000?0:avgSteps<7500?1:avgSteps<12000?2:avgSteps<15000?3:4);
+if(wk!=null)idx.push(wk<75?0:wk<150?1:wk<300?2:wk<450?3:4);
+if(!idx.length)return null;
+var i=Math.round(idx.reduce(function(a,b){return a+b},0)/idx.length);
+return{L:LEVELS[i],avgSteps:avgSteps,wk:wk}}
+
+/* ---------- render: profile ---------- */
+function renderProfile(){
+var c=calc(),L=LEVELS.find(function(l){return l.k===profile.activity});
+$("#alDesc").textContent=L?L.n+": "+L.d+" (factor ×"+L.f+")":"Pick the level that best describes a typical week.";
+$("#calcs").innerHTML=c?
+'<div class="stat"><small>BMI</small><b>'+r1(c.bmi)+'</b><span>'+bmiCat(c.bmi)+'</span></div>'+
+'<div class="stat"><small>BMR</small><b>'+r0(c.bmr)+'</b><span>kcal at rest</span></div>'+
+'<div class="stat"><small>TDEE</small><b>'+r0(c.tdee)+'</b><span>kcal incl. TEF '+r0(c.tdee*TEF)+'</span></div>':
+'<p class="note" style="grid-column:1/-1">Fill in every field to see your BMI, BMR and TDEE.</p>';
+var s=suggest(),el=$("#sug");el.hidden=false;
+if(!s){el.innerHTML='<span>No Garmin data yet. Import your workouts or add days on the Activity page and I will suggest an activity level.</span>';return}
+var why=[];if(s.avgSteps!=null)why.push("about "+r0(s.avgSteps)+" steps a day");if(s.wk!=null)why.push("about "+r0(s.wk)+" exercise minutes a week");
+var same=profile.activity===s.L.k;
+el.innerHTML='<span>Garmin suggests <b>'+s.L.n+'</b> from '+why.join(" and ")+' over the last 14 days.'+(same?" This matches your current setting.":"")+'</span>'+(same?"":'<button class="btn" id="apply" type="button">Use this</button>');
+var ap=$("#apply");if(ap)ap.onclick=function(){profile.activity=s.L.k;$("#al").value=s.L.k;saveProfile();renderAll()}}
+
+/* ---------- render: day ---------- */
+function totals(){var t={k:0,p:0,c:0,f:0,b:0};foods.forEach(function(x){t.k+=+x.kcal||0;t.p+=+x.protein||0;t.c+=+x.carbs||0;t.f+=+x.fat||0;t.b+=+x.fiber||0});return t}
+function activeKcal(d){var g=gdaily[d];if(g&&g.active_kcal!=null)return+g.active_kcal;
+var a=gacts.filter(function(x){return x.day===d});return a.length?a.reduce(function(s,x){return s+(+x.kcal||0)},0):null}
+function renderDay(){
+var today=iso(new Date()),d=fromIso(day);
+$("#dayLabel").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(day===today?" · Today":"");
+$("#dpick").value=day;$("#dpick").max=today;$("#next").disabled=day>=today;
+var t=totals(),c=calc(),act=activeKcal(day),burned=null,how="";
+if(c){if(act!=null){burned=c.bmr+TEF*t.k+act;how="BMR "+r0(c.bmr)+" + TEF "+r0(TEF*t.k)+" + activity "+r0(act)}else{burned=c.tdee;how="Estimated from your TDEE (no Garmin data)"}}
+var net=burned!=null?t.k-burned:null;
+$("#energy").innerHTML=
+'<div class="stat"><small>Eaten</small><b>'+r0(t.k)+'</b><span>kcal</span></div>'+
+'<div class="stat"><small>Burned</small><b>'+(burned!=null?r0(burned):"–")+'</b><span>'+(burned!=null?esc(how):"Complete your details above")+'</span></div>'+
+'<div class="stat"><small>Balance</small><b>'+(net!=null?(net>0?"+":"")+r0(net):"–")+'</b><span>'+(net!=null?(net>0?"kcal surplus":"kcal deficit"):"")+'</span></div>';
+var mk={p:t.p*4,c:t.c*4,f:t.f*9},tot=mk.p+mk.c+mk.f,pc=function(v){return tot?v/tot*100:0};
+var rows=[["Protein",t.p,mk.p,"#4e7d52"],["Carbs",t.c,mk.c,"#a9c99b"],["Fat",t.f,mk.f,"#c9b48a"]];
+$("#legend").innerHTML=rows.map(function(r){return'<span><i style="background:'+r[3]+'"></i>'+r[0]+" "+Math.round(pc(r[2]))+"%</span>"}).join("");
+$("#split").innerHTML=tot?rows.map(function(r){return'<i style="width:'+pc(r[2])+'%;background:'+r[3]+'"></i>'}).join(""):"";
+var target=c?14*c.tdee/1000:null;
+$("#macros").innerHTML=rows.map(function(r){return'<div class="mac"><div class="mh"><span>'+r[0]+'</span><b>'+r1(r[1])+' g</b><em>'+Math.round(pc(r[2]))+'%</em></div><div class="bar"><i style="width:'+pc(r[2])+'%;background:'+r[3]+'"></i></div></div>'}).join("")+
+'<div class="mac"><div class="mh"><span>Fibre'+(target?' · target '+r0(target)+' g':'')+'</span><b>'+r1(t.b)+' g</b><em>'+(target?Math.round(t.b/target*100)+'%':'')+'</em></div><div class="bar"><i style="width:'+Math.min(100,target?t.b/target*100:0)+'%;background:#6f9f6a"></i></div></div>';
+var tb=$("#ftable");
+tb.innerHTML='<tr><th>Food</th><th class="n">kcal</th><th class="n">P</th><th class="n">C</th><th class="n">F</th><th class="n">Fibre</th><th></th></tr>'+
+(foods.length?foods.map(function(f){return'<tr><td>'+esc(f.name)+(f.grams?' <span class="soft">'+r0(f.grams)+' g</span>':'')+'</td><td class="n">'+r0(f.kcal)+'</td><td class="n">'+r1(f.protein)+'</td><td class="n">'+r1(f.carbs)+'</td><td class="n">'+r1(f.fat)+'</td><td class="n">'+r1(f.fiber)+'</td><td class="n"><button class="del" data-id="'+esc(f.id)+'" aria-label="Remove">×</button></td></tr>'}).join(""):'<tr><td colspan="7" class="soft">Nothing logged for this day yet.</td></tr>');
+tb.querySelectorAll(".del").forEach(function(b){b.onclick=async function(){var r=await sb.from("food_log").delete().eq("id",b.dataset.id);if(r.error)return say("#fmsg",dbErr(r.error),1);foods=foods.filter(function(x){return x.id!==b.dataset.id});renderDay()}})}
+
+/* ---------- render: garmin ---------- */
+function bars(vals,labels,unit){
+var W=640,H=170,pad=30,mx=Math.max(1,Math.max.apply(null,vals)),bw=(W-pad)/vals.length;
+var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+unit+' per day, last '+vals.length+' days"><line x1="'+pad+'" x2="'+W+'" y1="'+(H-24)+'" y2="'+(H-24)+'" stroke="#d8cfb8"/>';
+vals.forEach(function(v,i){var h=v?Math.max(2,(H-44)*v/mx):0,x=pad+i*bw+4;
+s+='<rect x="'+x+'" y="'+(H-24-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="2" fill="#6f9f6a"><title>'+labels[i]+': '+(v?r0(v):"no data")+'</title></rect><text x="'+(x+(bw-8)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#6f6252">'+labels[i].slice(8)+'</text>'});
+return s+'<text x="0" y="12" font-size="10" fill="#6f6252">'+r0(mx)+'</text></svg>'}
+function avgOf(a){a=a.filter(function(v){return v!=null&&!isNaN(v)});return a.length?a.reduce(function(x,y){return x+(+y)},0)/a.length:null}
+function renderGarmin(){
+var days=[];for(var i=13;i>=0;i--)days.push(shift(iso(new Date()),-i));
+var g=function(d,k){return gdaily[d]&&gdaily[d][k]!=null?+gdaily[d][k]:null};
+var last7=days.slice(7),n=function(v,u,d){return v==null?"–":r0(v)+(u||"")};
+var wkInt=last7.reduce(function(s,d){return s+(g(d,"intensity_min")||0)},0);
+var nAct=gacts.filter(function(a){return last7.indexOf(a.day)>=0}).length;
+var sl=avgOf(last7.map(function(d){return g(d,"sleep_hours")})),hr=avgOf(last7.map(function(d){return g(d,"resting_hr")}));
+$("#gsum").innerHTML=[["Steps","7-day average",avgOf(last7.map(function(d){return g(d,"steps")})),""],["Active kcal","7-day average",avgOf(last7.map(function(d){return g(d,"active_kcal")})),""],["Intensity","minutes, last 7 days",wkInt||null,""],["Workouts","last 7 days",nAct,""],["Resting HR","7-day average",hr," bpm"],["Sleep","7-day average",sl,""]].map(function(x,i){return'<div class="stat"><small>'+x[0]+'</small><b>'+(x[2]==null?"–":i===5?r1(x[2])+" h":r0(x[2])+x[3])+'</b><span>'+x[1]+'</span></div>'}).join("");
+$("#chSteps").innerHTML=bars(days.map(function(d){return g(d,"steps")||0}),days,"Steps");
+$("#chKcal").innerHTML=bars(days.map(function(d){var v=activeKcal(d);return v||0}),days,"Active calories");
+var rows=days.slice().reverse().filter(function(d){return gdaily[d]});
+$("#gtable").innerHTML='<tr><th>Date</th><th class="n">Steps</th><th class="n">Dist. km</th><th class="n">Active kcal</th><th class="n">Total kcal</th><th class="n">Floors</th><th class="n">Int. min</th><th class="n">Rest HR</th><th class="n">Sleep h</th></tr>'+
+(rows.length?rows.map(function(d){var x=gdaily[d];return'<tr><td>'+d+'</td><td class="n">'+n(x.steps)+'</td><td class="n">'+(x.distance_km==null?"–":r1(x.distance_km))+'</td><td class="n">'+n(x.active_kcal)+'</td><td class="n">'+n(x.total_kcal)+'</td><td class="n">'+n(x.floors)+'</td><td class="n">'+n(x.intensity_min)+'</td><td class="n">'+n(x.resting_hr)+'</td><td class="n">'+(x.sleep_hours==null?"–":r1(x.sleep_hours))+'</td></tr>'}).join(""):'<tr><td colspan="9" class="soft">No daily data in the last 14 days. Add a day below.</td></tr>');
+var as=gacts.slice().sort(function(a,b){return(b.started||b.day)>(a.started||a.day)?1:-1}).slice(0,25);
+$("#atable").innerHTML='<tr><th>Date</th><th>Type</th><th>Title</th><th class="n">Min</th><th class="n">km</th><th class="n">kcal</th><th class="n">Avg HR</th></tr>'+
+(as.length?as.map(function(a){return'<tr><td>'+esc(a.day)+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.title)+'</td><td class="n">'+(a.duration_min==null?"–":r0(a.duration_min))+'</td><td class="n">'+(a.distance_km==null?"–":r1(a.distance_km))+'</td><td class="n">'+(a.kcal==null?"–":r0(a.kcal))+'</td><td class="n">'+(a.avg_hr==null?"–":r0(a.avg_hr))+'</td></tr>'}).join(""):'<tr><td colspan="7" class="soft">No workouts yet. Import your Garmin CSV below.</td></tr>')}
+
+function renderAll(){renderProfile();renderDay();renderGarmin()}
+
+/* ---------- data ---------- */
+async function loadProfile(){
+var r=await sb.from("nutrition_profile").select("*").maybeSingle();
+if(r.error){say("#pMsg",dbErr(r.error),1);return}
+if(r.data){profile={height_cm:r.data.height_cm||"",weight_kg:r.data.weight_kg||"",age:r.data.age||"",sex:r.data.sex||"",activity:r.data.activity||""};
+$("#h").value=profile.height_cm;$("#w").value=profile.weight_kg;$("#a").value=profile.age;$("#sx").value=profile.sex;$("#al").value=profile.activity}}
+function saveProfile(){clearTimeout(saveT);say("#pMsg","");saveT=setTimeout(async function(){
+var o={user_id:user.id,height_cm:+profile.height_cm||null,weight_kg:+profile.weight_kg||null,age:+profile.age||null,sex:profile.sex||null,activity:profile.activity||null,updated_at:new Date().toISOString()};
+var r=await sb.from("nutrition_profile").upsert(o,{onConflict:"user_id"});
+say("#pMsg",r.error?dbErr(r.error):"Saved.",!!r.error)},700)}
+async function loadFoods(){
+var r=await sb.from("food_log").select("*").eq("day",day).order("created_at");
+if(r.error){say("#fmsg",dbErr(r.error),1);foods=[];return}foods=r.data||[]}
+async function loadGarmin(){
+var from=shift(iso(new Date()),-120);
+var a=await sb.from("garmin_daily").select("*").gte("day",from);
+var b=await sb.from("garmin_activities").select("*").gte("day",from).order("day",{ascending:false}).limit(500);
+if(a.error)say("#gMsg",dbErr(a.error),1);
+gdaily={};(a.data||[]).forEach(function(x){gdaily[x.day]=x});gacts=b.data||[]}
+async function gotoDay(d){
+var today=iso(new Date());if(!d||d>today)d=today;day=d;
+foods=[];renderDay();await loadFoods();renderDay()}
+
+/* ---------- food ---------- */
+async function addFood(o){
+var r=await sb.from("food_log").insert(Object.assign({day:day},o)).select().single();
+if(r.error)return say("#fmsg",dbErr(r.error),1);
+foods.push(r.data);say("#fmsg","Added "+o.name+".");renderDay()}
+async function searchFood(){
+var q=$("#fq").value.trim();if(!q)return;
+$("#fres").innerHTML='<p class="soft">Searching…</p>';
+try{
+var r=await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=8&fields=product_name,brands,nutriments&search_terms="+encodeURIComponent(q));
+var j=await r.json();
+off=(j.products||[]).filter(function(p){return p.product_name&&p.nutriments&&p.nutriments["energy-kcal_100g"]!=null}).map(function(p){var m=p.nutriments;return{n:p.product_name+(p.brands?" ("+p.brands.split(",")[0].trim()+")":""),k:+m["energy-kcal_100g"]||0,p:+m.proteins_100g||0,c:+m.carbohydrates_100g||0,f:+m.fat_100g||0,b:+m.fiber_100g||0}});
+if(!off.length){$("#fres").innerHTML='<p class="soft">No results. Try another word, or enter the food manually.</p>';return}
+$("#fres").innerHTML=off.map(function(o,i){return'<div class="res"><span>'+esc(o.n)+'<small>per 100 g: '+r0(o.k)+' kcal · P '+r1(o.p)+' · C '+r1(o.c)+' · F '+r1(o.f)+' · fibre '+r1(o.b)+'</small></span><input type="number" min="1" value="100" aria-label="Grams" data-g="'+i+'"><button class="btn" data-i="'+i+'" type="button">Add</button></div>'}).join("");
+$("#fres").querySelectorAll("button").forEach(function(b){b.onclick=function(){
+var o=off[+b.dataset.i],g=+$('#fres input[data-g="'+b.dataset.i+'"]').value;if(!(g>0))return say("#fmsg","Enter the grams eaten.",1);var f=g/100;
+addFood({name:o.n,grams:g,kcal:Math.round(o.k*f),protein:+(o.p*f).toFixed(1),carbs:+(o.c*f).toFixed(1),fat:+(o.f*f).toFixed(1),fiber:+(o.b*f).toFixed(1)})}})
+}catch(e){$("#fres").innerHTML='<p class="soft">Could not reach the food database. Check your connection or enter the food manually.</p>'}}
+
+/* ---------- garmin input ---------- */
+function parseCSV(t){
+var rows=[],row=[],cur="",q=false;t=t.replace(/^﻿/,"");
+for(var i=0;i<t.length;i++){var ch=t[i];
+if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+else if(ch==='"')q=true;else if(ch===","){row.push(cur);cur=""}
+else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(cur);cur="";if(row.length>1||row[0])rows.push(row);row=[]}
+else cur+=ch}
+if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function num(v){if(v==null)return null;v=String(v).replace(/,/g,"").trim();if(!v||v==="--")return null;var n=parseFloat(v);return isNaN(n)?null:n}
+function mins(v){if(!v||v==="--")return null;var p=String(v).split(":").map(Number);if(p.some(isNaN))return null;
+return p.length===3?p[0]*60+p[1]+p[2]/60:p.length===2?p[0]+p[1]/60:null}
+async function importCSV(f){
+say("#cMsg","Reading…");
+try{
+var rows=parseCSV(await f.text()),H=rows[0].map(function(x){return x.trim().toLowerCase()});
+var ix=function(){for(var a=0;a<arguments.length;a++){var i=H.indexOf(arguments[a]);if(i>=0)return i}return -1};
+var iT=ix("activity type"),iD=ix("date"),iN=ix("title"),iDi=ix("distance"),iC=ix("calories"),iTi=ix("time","elapsed time"),iA=ix("avg hr","average hr"),iM=ix("max hr");
+if(iD<0||iT<0)throw new Error("This does not look like a Garmin activities export (missing Date or Activity Type columns).");
+var out=rows.slice(1).filter(function(r){return r[iD]&&/^\d{4}-\d{2}-\d{2}/.test(r[iD])}).map(function(r){return{user_id:user.id,day:r[iD].slice(0,10),started:r[iD].trim(),type:r[iT]||"Activity",title:iN>=0?r[iN]:"",duration_min:iTi>=0?mins(r[iTi]):null,distance_km:iDi>=0?num(r[iDi]):null,kcal:iC>=0?num(r[iC]):null,avg_hr:iA>=0?num(r[iA]):null,max_hr:iM>=0?num(r[iM]):null}});
+if(!out.length)throw new Error("No workouts with a date were found in that file.");
+for(var i=0;i<out.length;i+=200){var r=await sb.from("garmin_activities").upsert(out.slice(i,i+200),{onConflict:"user_id,started,type",ignoreDuplicates:true});if(r.error)throw r.error}
+await loadGarmin();renderAll();say("#cMsg","Imported "+out.length+" workouts. Distances are read as kilometres.")
+}catch(e){say("#cMsg",dbErr(e),1)}}
+async function saveGDay(){
+var d=$("#gd").value;if(!d)return say("#gMsg","Choose a date.",1);
+var v=function(id){var x=$(id).value;return x===""?null:+x};
+var o={user_id:user.id,day:d,steps:v("#gs"),distance_km:v("#gk"),active_kcal:v("#gak"),total_kcal:v("#gtk"),floors:v("#gf"),intensity_min:v("#gi"),resting_hr:v("#gh"),sleep_hours:v("#gsl")};
+var r=await sb.from("garmin_daily").upsert(o,{onConflict:"user_id,day"});
+if(r.error)return say("#gMsg",dbErr(r.error),1);
+gdaily[d]=o;say("#gMsg","Saved "+d+".");renderAll()}
+function fillGDay(){var x=gdaily[$("#gd").value]||{};
+[["#gs","steps"],["#gk","distance_km"],["#gak","active_kcal"],["#gtk","total_kcal"],["#gf","floors"],["#gi","intensity_min"],["#gh","resting_hr"],["#gsl","sleep_hours"]].forEach(function(p){$(p[0]).value=x[p[1]]==null?"":x[p[1]]})}
+
+/* ---------- wiring ---------- */
+$("#al").innerHTML='<option value="">Choose…</option>'+LEVELS.map(function(l,i){return'<option value="'+l.k+'">'+l.n+' (×'+l.f+') '+SUP[i]+'</option>'}).join("");
+$("#alNotes").innerHTML=LEVELS.map(function(l,i){return'<p>'+SUP[i]+' <b>'+l.n+'</b>, factor '+l.f+': '+l.d+'</p>'}).join("");
+[["#h","height_cm"],["#w","weight_kg"],["#a","age"],["#sx","sex"],["#al","activity"]].forEach(function(p){var el=$(p[0]);var f=function(){profile[p[1]]=el.value;renderProfile();renderDay();saveProfile()};el.oninput=f;el.onchange=f});
+$("#prev").onclick=function(){gotoDay(shift(day,-1))};
+$("#next").onclick=function(){gotoDay(shift(day,1))};
+$("#todayBtn").onclick=function(){gotoDay(iso(new Date()))};
+$("#dpick").onchange=function(){gotoDay($("#dpick").value)};
+$("#fgo").onclick=searchFood;
+$("#fq").onkeydown=function(e){if(e.key==="Enter")searchFood()};
+$("#madd").onclick=function(){
+var n=$("#mn").value.trim(),v=function(id){return+$(id).value||0};
+if(!n)return say("#fmsg","Give the food a name.",1);
+addFood({name:n,grams:null,kcal:v("#mk"),protein:v("#mp"),carbs:v("#mc"),fat:v("#mf"),fiber:v("#mb")});
+["#mn","#mk","#mp","#mc","#mf","#mb"].forEach(function(id){$(id).value=""})};
+$("#csv").onchange=function(){if(this.files[0])importCSV(this.files[0]);this.value=""};
+$("#gsave").onclick=saveGDay;
+$("#gd").value=iso(new Date());$("#gd").max=iso(new Date());$("#gd").onchange=fillGDay;
+
+function route(){var g=location.hash==="#garmin";
+$("#pgDay").hidden=g;$("#pgGarmin").hidden=!g;
+$("#nDay").setAttribute("aria-current",g?"false":"page");$("#nGar").setAttribute("aria-current",g?"page":"false");
+if(g){fillGDay();renderGarmin()}window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+
+async function login(){
+var b=$("#loginBtn"),m=$("#loginMsg"),email=$("#em").value.trim(),pw=$("#pw").value;
+if(!email||!pw){m.textContent="Please enter your email and password.";return}
+b.disabled=true;m.textContent="";
+var r=await sb.auth.signInWithPassword({email:email,password:pw});b.disabled=false;
+if(r.error)m.textContent="Sign in failed: "+r.error.message}
+$("#loginBtn").onclick=login;
+$("#pw").onkeydown=function(e){if(e.key==="Enter")login()};
+$("#out").onclick=function(){sb.auth.signOut()};
+async function start(){await Promise.all([loadProfile(),loadFoods(),loadGarmin()]);renderAll();fillGDay()}
+function onSession(s){
+if(s&&s.user){var first=!user||user.id!==s.user.id;user=s.user;$("#loginView").hidden=true;$("#appView").hidden=false;route();
+if(first){start();clearInterval(timer)}}
+else{user=null;foods=[];gdaily={};gacts=[];clearInterval(timer);$("#pw").value="";$("#loginView").hidden=false;$("#appView").hidden=true}}
+sb.auth.onAuthStateChange(function(ev,s){setTimeout(function(){onSession(s)},0)});
+sb.auth.getSession().then(function(r){onSession(r.data&&r.data.session)});
+})();
+</script>
+</body>
+</html>
