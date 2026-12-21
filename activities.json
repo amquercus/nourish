@@ -1,0 +1,502 @@
+[
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-12-16 19:06",
+    "distance_km": 0.0,
+    "duration_min": 61.6,
+    "avg_hr": 163.0,
+    "elevation_m": null,
+    "calories": 576
+  },
+  {
+    "name": "Almada Walking",
+    "type": "walking",
+    "date": "2026-12-12 11:13",
+    "distance_km": 5.52,
+    "duration_min": 76.8,
+    "avg_hr": 91.0,
+    "elevation_m": 17,
+    "calories": 310
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-12-11 18:15",
+    "distance_km": 0.0,
+    "duration_min": 72.5,
+    "avg_hr": 102.0,
+    "elevation_m": null,
+    "calories": 271
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-12-08 19:05",
+    "distance_km": 4.81,
+    "duration_min": 32.0,
+    "avg_hr": 172.0,
+    "elevation_m": 12,
+    "calories": 339
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-12-07 18:09",
+    "distance_km": 0.0,
+    "duration_min": 45.5,
+    "avg_hr": 123.0,
+    "elevation_m": null,
+    "calories": 269
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-12-01 19:03",
+    "distance_km": 5.0,
+    "duration_min": 33.1,
+    "avg_hr": 163.0,
+    "elevation_m": 12,
+    "calories": 341
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-11-26 16:40",
+    "distance_km": 4.64,
+    "duration_min": 29.8,
+    "avg_hr": 174.0,
+    "elevation_m": 5,
+    "calories": 323
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-11-24 19:06",
+    "distance_km": 5.7,
+    "duration_min": 38.5,
+    "avg_hr": 169.0,
+    "elevation_m": 11,
+    "calories": 404
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-11-23 16:34",
+    "distance_km": 3.45,
+    "duration_min": 22.9,
+    "avg_hr": 165.0,
+    "elevation_m": 5,
+    "calories": 241
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-11-15 11:11",
+    "distance_km": 10.5,
+    "duration_min": 67.4,
+    "avg_hr": 169.0,
+    "elevation_m": 32,
+    "calories": 729
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-11-12 18:15",
+    "distance_km": 0.0,
+    "duration_min": 42.6,
+    "avg_hr": 111.0,
+    "elevation_m": null,
+    "calories": 191
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-11-11 18:02",
+    "distance_km": 0.0,
+    "duration_min": 57.4,
+    "avg_hr": 118.0,
+    "elevation_m": null,
+    "calories": 289
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-11-08 11:30",
+    "distance_km": 9.97,
+    "duration_min": 62.5,
+    "avg_hr": 154.0,
+    "elevation_m": 30,
+    "calories": 634
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-11-07 10:47",
+    "distance_km": 0.0,
+    "duration_min": 49.3,
+    "avg_hr": 127.0,
+    "elevation_m": null,
+    "calories": 283
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-11-05 18:08",
+    "distance_km": 5.2,
+    "duration_min": 34.1,
+    "avg_hr": 166.0,
+    "elevation_m": 17,
+    "calories": 353
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-11-04 17:51",
+    "distance_km": 0.0,
+    "duration_min": 77.4,
+    "avg_hr": 123.0,
+    "elevation_m": null,
+    "calories": 393
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-11-01 11:05",
+    "distance_km": 11.56,
+    "duration_min": 77.6,
+    "avg_hr": 172.0,
+    "elevation_m": 25,
+    "calories": 809
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-28 15:33",
+    "distance_km": 4.52,
+    "duration_min": 29.1,
+    "avg_hr": 171.0,
+    "elevation_m": 4,
+    "calories": 308
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-10-26 15:03",
+    "distance_km": 0.0,
+    "duration_min": 45.9,
+    "avg_hr": 101.0,
+    "elevation_m": null,
+    "calories": 172
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-25 11:10",
+    "distance_km": 9.75,
+    "duration_min": 63.5,
+    "avg_hr": 177.0,
+    "elevation_m": 99,
+    "calories": 688
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-20 18:24",
+    "distance_km": 6.55,
+    "duration_min": 42.9,
+    "avg_hr": 163.0,
+    "elevation_m": 9,
+    "calories": 434
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-10-19 18:02",
+    "distance_km": 0.0,
+    "duration_min": 53.3,
+    "avg_hr": 117.0,
+    "elevation_m": null,
+    "calories": 258
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-10-18 13:09",
+    "distance_km": 0.0,
+    "duration_min": 67.7,
+    "avg_hr": 117.0,
+    "elevation_m": null,
+    "calories": 328
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-15 18:17",
+    "distance_km": 5.34,
+    "duration_min": 35.2,
+    "avg_hr": 164.0,
+    "elevation_m": 14,
+    "calories": 358
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-13 19:06",
+    "distance_km": 5.5,
+    "duration_min": 37.2,
+    "avg_hr": 168.0,
+    "elevation_m": 20,
+    "calories": 379
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-11 10:19",
+    "distance_km": 7.51,
+    "duration_min": 45.5,
+    "avg_hr": 179.0,
+    "elevation_m": 55,
+    "calories": 498
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-10-10 09:53",
+    "distance_km": 0.0,
+    "duration_min": 57.1,
+    "avg_hr": 140.0,
+    "elevation_m": null,
+    "calories": 378
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-07 15:17",
+    "distance_km": 4.86,
+    "duration_min": 30.9,
+    "avg_hr": 173.0,
+    "elevation_m": 6,
+    "calories": 325
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-04 11:04",
+    "distance_km": 10.4,
+    "duration_min": 69.2,
+    "avg_hr": 178.0,
+    "elevation_m": 12,
+    "calories": 730
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-10-02 16:08",
+    "distance_km": 11.84,
+    "duration_min": 81.9,
+    "avg_hr": 181.0,
+    "elevation_m": 18,
+    "calories": 836
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-09-27 15:36",
+    "distance_km": 5.53,
+    "duration_min": 44.3,
+    "avg_hr": 153.0,
+    "elevation_m": 22,
+    "calories": 373
+  },
+  {
+    "name": "Pilates",
+    "type": "pilates",
+    "date": "2026-09-02 19:18",
+    "distance_km": 0.0,
+    "duration_min": 54.3,
+    "avg_hr": 82.0,
+    "elevation_m": null,
+    "calories": 115
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-09-01 18:39",
+    "distance_km": 7.94,
+    "duration_min": 52.2,
+    "avg_hr": 171.0,
+    "elevation_m": 18,
+    "calories": 541
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-08-29 11:03",
+    "distance_km": 0.0,
+    "duration_min": 96.3,
+    "avg_hr": 134.0,
+    "elevation_m": null,
+    "calories": 565
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
+    "date": "2026-08-28 18:08",
+    "distance_km": 0.0,
+    "duration_min": 52.1,
+    "avg_hr": 136.0,
+    "elevation_m": null,
+    "calories": 346
+  },
+  {
+    "name": "Strength",
+    "type": "strength training",
+    "date": "2026-08-26 17:39",
+    "distance_km": 0.0,
+    "duration_min": 71.2,
+    "avg_hr": 96.0,
+    "elevation_m": null,
+    "calories": 223
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-08-25 19:04",
+    "distance_km": 4.71,
+    "duration_min": 31.5,
+    "avg_hr": 170.0,
+    "elevation_m": 3,
+    "calories": 319
+  },
+  {
+    "name": "Almada Running",
+    "type": "running",
+    "date": "2026-08-15 09:18",
+    "distance_km": 5.02,
+    "duration_min": 34.4,
+    "avg_hr": 162.0,
+    "elevation_m": 14,
+    "calories": 340
+  },
+  {
+    "name": "Almada Walking",
+    "type": "walking",
+    "date": "2026-08-14 16:49",
+    "distance_km": 8.04,
+    "duration_min": 89.9,
+    "avg_hr": 103.0,
+    "elevation_m": 41,
+    "calories": 449
+  },
+  {
+    "name": "Almada Running",
+    "type": "running",
+    "date": "2026-08-11 16:50",
+    "distance_km": 6.09,
+    "duration_min": 42.9,
+    "avg_hr": 168.0,
+    "elevation_m": 10,
+    "calories": 418
+  },
+  {
+    "name": "Almada Walking",
+    "type": "walking",
+    "date": "2026-08-10 19:14",
+    "distance_km": 6.47,
+    "duration_min": 72.7,
+    "avg_hr": 95.0,
+    "elevation_m": 10,
+    "calories": 360
+  },
+  {
+    "name": "Almada Stand Up Paddleboarding",
+    "type": "stand up paddleboarding v2",
+    "date": "2026-08-08 10:47",
+    "distance_km": 0.5,
+    "duration_min": 8.9,
+    "avg_hr": 112.0,
+    "elevation_m": null,
+    "calories": 45
+  },
+  {
+    "name": "Almada Running",
+    "type": "running",
+    "date": "2026-08-08 09:11",
+    "distance_km": 4.82,
+    "duration_min": 31.5,
+    "avg_hr": 169.0,
+    "elevation_m": 2,
+    "calories": 327
+  },
+  {
+    "name": "Almada Walking",
+    "type": "walking",
+    "date": "2026-08-07 19:15",
+    "distance_km": 4.64,
+    "duration_min": 54.2,
+    "avg_hr": 94.0,
+    "elevation_m": 7,
+    "calories": 259
+  },
+  {
+    "name": "Strength",
+    "type": "strength training",
+    "date": "2026-08-06 07:03",
+    "distance_km": 0.0,
+    "duration_min": 49.8,
+    "avg_hr": 100.0,
+    "elevation_m": null,
+    "calories": 167
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-08-04 18:48",
+    "distance_km": 7.01,
+    "duration_min": 46.9,
+    "avg_hr": 167.0,
+    "elevation_m": 5,
+    "calories": 476
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-08-02 11:06",
+    "distance_km": 10.01,
+    "duration_min": 65.1,
+    "avg_hr": 176.0,
+    "elevation_m": 22,
+    "calories": 687
+  },
+  {
+    "name": "Lansingerland Stand Up Paddleboarding",
+    "type": "stand up paddleboarding v2",
+    "date": "2026-07-29 17:52",
+    "distance_km": 2.3,
+    "duration_min": 52.6,
+    "avg_hr": 120.0,
+    "elevation_m": null,
+    "calories": 253
+  },
+  {
+    "name": "Rotterdam Running",
+    "type": "running",
+    "date": "2026-07-28 18:59",
+    "distance_km": 5.02,
+    "duration_min": 33.6,
+    "avg_hr": 169.0,
+    "elevation_m": 4,
+    "calories": 346
+  },
+  {
+    "name": "Strength",
+    "type": "strength training",
+    "date": "2026-07-27 17:48",
+    "distance_km": 0.0,
+    "duration_min": 59.3,
+    "avg_hr": 110.0,
+    "elevation_m": null,
+    "calories": 247
+  }
+]
