@@ -2,6 +2,16 @@
   {
     "name": "HIIT",
     "type": "hiit",
+    "date": "2026-12-21 18:03",
+    "distance_km": 0.0,
+    "duration_min": 63.8,
+    "avg_hr": 125.0,
+    "elevation_m": null,
+    "calories": 367
+  },
+  {
+    "name": "HIIT",
+    "type": "hiit",
     "date": "2026-12-16 19:06",
     "distance_km": 0.0,
     "duration_min": 61.6,
@@ -488,15 +498,5 @@
     "avg_hr": 169.0,
     "elevation_m": 4,
     "calories": 346
-  },
-  {
-    "name": "Strength",
-    "type": "strength training",
-    "date": "2026-07-27 17:48",
-    "distance_km": 0.0,
-    "duration_min": 59.3,
-    "avg_hr": 110.0,
-    "elevation_m": null,
-    "calories": 247
   }
 ]
