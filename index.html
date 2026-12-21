@@ -514,6 +514,14 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 .pc .pcv{font-size:17px;color:#DDBCDA;margin:-2px 0 4px}.pc .pcv b{font-size:26px;color:#FFF0FA}
 .pc p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#F3DDF0}
 #metMsg:empty{display:none}
+
+/* top fat sources */
+.fatp{margin-top:20px}
+.fsum{margin:0 0 4px;font-size:16px;color:#F3DDF0}.fsum b{font-size:19px;color:#FFF0FA}.fsum.over b{color:#FFB067}
+.fr .tbt i{background:repeating-linear-gradient(90deg,#F3C969 0 10px,#FBE3A4 10px 12px)}
+.fr .tbl{font-family:var(--sans)!important;font-size:17px;display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+.fr .tbl .soft{font:400 16px var(--sans)!important}
+.rk{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#F3C969;color:#2A1240;font:700 15px var(--sans)}
 </style>
 </head>
 <body>
@@ -604,6 +612,7 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 </div>
 <h2 class="tgh">Targets</h2>
 <div class="targets"><div class="tpanel"><h3>Macros</h3><div id="tMac"></div></div><div class="tpanel"><h3>Energy</h3><div id="tEn"></div></div></div>
+<div class="tpanel fatp"><h3>Top 3 fat sources</h3><div id="tFat"></div></div>
 </section>
 
 <section id="log" class="two">
@@ -1362,7 +1371,15 @@ if(over){cls="over";note=r0(val-target)+" "+unit+" over"}
 else if(hit){cls="hit";note="★ Target hit"}
 else note=r0(Math.max(0,target-val))+" "+unit+" to go"}
 return'<div class="tb '+cls+'"><div class="tbh"><span class="tbl">'+lab+'</span><span class="tbn"><b>'+r0(val)+'</b>'+(target?' / '+r0(target):'')+' '+unit+'</span></div><div class="tbt" aria-hidden="true"><i style="width:'+(target?Math.min(100,pct*100).toFixed(1):0)+'%"></i></div><small>'+note+'</small></div>'}
+function renderFat(t,fT){
+var el=$("#tFat");if(!el)return;
+var top=foods.filter(function(f){return(+f.fat||0)>0}).sort(function(a,b){return(+b.fat||0)-(+a.fat||0)}).slice(0,3);
+if(!top.length){el.innerHTML='<p class="note" style="margin:0">'+(foods.length?'Nothing you logged on this day has fat.':'Nothing logged on this day yet.')+'</p>';return}
+var over=fT&&t.f>fT*1.1,head='<p class="fsum'+(over?' over':'')+'"><b>'+r0(t.f)+' g</b> fat'+(fT?' of your '+r0(fT)+' g target':'')+(over?' · '+r0(t.f-fT)+' g over':'')+'. These foods give '+Math.round(top.reduce(function(s,f){return s+(+f.fat||0)},0)/(t.f||1)*100)+'% of it.</p>';
+el.innerHTML=head+top.map(function(f,i){var g=+f.fat||0,sh=t.f?g/t.f*100:0;
+return'<div class="tb fr"><div class="tbh"><span class="tbl"><span class="rk">'+(i+1)+'</span>'+esc(f.name)+(f.grams?' <span class="soft">'+r0(f.grams)+' g</span>':'')+'</span><span class="tbn"><b>'+r1(g)+'</b> g fat</span></div><div class="tbt" aria-hidden="true"><i style="width:'+Math.min(100,sh).toFixed(1)+'%"></i></div><small>'+Math.round(sh)+'% of the day’s fat'+(fT?' · '+Math.round(g/fT*100)+'% of your target':'')+' · '+r0(g*9)+' kcal from fat</small></div>'}).join("")}
 function renderTargets(t,calT,P,fibT,burned,net,how){
+renderFat(t,P?P.f:null);
 $("#tMac").innerHTML=tbar("Calories",t.k,calT,"kcal","k")+tbar("Protein",t.p,P?P.p:null,"g","p")+tbar("Carbs",t.c,P?P.c:null,"g","cf")+tbar("Fat",t.f,P?P.f:null,"g","cf")+tbar("Fibre",t.b,fibT,"g","b");
 var mx=Math.max(calT||0,t.k||0,burned||0,1),row=function(lab,v,cl,sub){return'<div class="tb '+cl+'"><div class="tbh"><span class="tbl">'+lab+'</span><span class="tbn"><b>'+(v!=null?r0(v):"–")+'</b> kcal</span></div><div class="tbt" aria-hidden="true"><i style="width:'+(v!=null?Math.min(100,v/mx*100).toFixed(1):0)+'%"></i></div>'+(sub?'<small>'+sub+'</small>':'')+'</div>'};
 var h=row("Target",calT,"et",calT?(P?"for your goal":"your TDEE (no goal set)"):"Add your details at the bottom of the page")+row("Eaten",t.k,"ee","")+row("Burned",burned,"eb",burned!=null?esc(how):"Add your details at the bottom of the page");
