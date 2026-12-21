@@ -522,6 +522,12 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 .fr .tbl{font-family:var(--sans)!important;font-size:17px;display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
 .fr .tbl .soft{font:400 16px var(--sans)!important}
 .rk{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#F3C969;color:#2A1240;font:700 15px var(--sans)}
+
+/* swipe */
+@keyframes swl{from{opacity:.2;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes swr{from{opacity:.2;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.swl{animation:swl .35s cubic-bezier(.2,.8,.2,1)}.swr{animation:swr .35s cubic-bezier(.2,.8,.2,1)}
+#appView{touch-action:pan-y pinch-zoom}
 </style>
 </head>
 <body>
@@ -589,7 +595,7 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 </main>
 
 <div id="appView" hidden>
-<nav aria-label="Pages"><a href="#day" id="nDay">Today</a><a href="#garmin" id="nGar">Activity</a><button id="out" type="button">Sign out</button></nav>
+<nav aria-label="Pages"><a href="#day" id="nDay">Nutrition</a><a href="#garmin" id="nGar">Activity</a><button id="out" type="button">Sign out</button></nav>
 <main class="wrap">
 
 <div id="pgDay">
@@ -757,9 +763,9 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 <p>Endurance score categories (Recreational to Elite) follow Garmin’s published ratings for your age and sex. Load ratio categories follow Garmin: Low below 0.8, Optimal 0.8 to 1.4, High 1.5 to 1.9, Very high 2.0 or more. When Garmin doesn’t send its own ratio, it is estimated as the last 7 days of exercise load divided by the weekly average of the last 4 weeks. Exercise load is split into low aerobic, high aerobic and anaerobic using each workout’s Training Effect label from Garmin, or its Training Effect scores, or its type as a last resort.</p>
 <h3 class="fh">Plan</h3>
 <p>Targets match this site’s activity levels: Moderately active is about 7,500 to 12,000 steps a day and 150 to 300 exercise minutes a week. The plan aims for 180 minutes so lighter weeks still count. Brisk walking is about 100 steps a minute, which research links to moderate intensity. The 75 / 20 / 5 mix leans on mostly easy training with some hard work, in line with research on “80/20” polarised training; it is a general guide, not a prescription. Garmin’s own load targets are shown instead when Garmin shares them.</p>
-<p>An active day earns +25 XP on the Today page: 10,000 steps or more, or any workout recorded by Garmin.</p>
+<p>An active day earns +25 XP on the Nutrition page: 10,000 steps or more, or any workout recorded by Garmin.</p>
 <h3 class="fh">About the Garmin connection</h3>
-<p>Sync Garmin uses your own Garmin Personal API key, which is kept as a secret in your Supabase project and never in this web page. Each sync fetches fresh data from Garmin and saves it privately in your account. The activity suggestion and calorie figures on the Today page use whatever is saved here.</p></div>
+<p>Sync Garmin uses your own Garmin Personal API key, which is kept as a secret in your Supabase project and never in this web page. Each sync fetches fresh data from Garmin and saves it privately in your account. The activity suggestion and calorie figures on the Nutrition page use whatever is saved here.</p></div>
 </div>
 
 </main>
@@ -1474,6 +1480,17 @@ $("#pgDay").hidden=g;$("#pgGarmin").hidden=!g;
 $("#nDay").setAttribute("aria-current",g?"false":"page");$("#nGar").setAttribute("aria-current",g?"page":"false");
 if(g){fillGDay();renderGarmin()}window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
+/* swipe between Nutrition and Activity */
+(function(){var x0=null,y0=null,t0=0,ok=false;
+var skip=function(el){return el&&el.closest&&el.closest("input,textarea,select,.scroll,.chat,[contenteditable]")};
+var av=$("#appView");
+av.addEventListener("touchstart",function(e){if(e.touches.length!==1||skip(e.target)){ok=false;return}ok=true;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+av.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+var g=location.hash==="#garmin";
+if(dx<0&&!g)swipeTo("#garmin","l");else if(dx>0&&g)swipeTo("#day","r")},{passive:true});
+function swipeTo(h,dir){var pg=h==="#garmin"?"#pgGarmin":"#pgDay";location.hash=h;var el=$(pg);
+if(RM)return;el.classList.remove("swl","swr");void el.offsetWidth;el.classList.add(dir==="l"?"swl":"swr");setTimeout(function(){el.classList.remove("swl","swr")},450)}})();
 
 async function login(){
 var b=$("#loginBtn"),m=$("#loginMsg"),email=$("#em").value.trim(),pw=$("#pw").value;
