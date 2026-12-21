@@ -697,7 +697,7 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 <h4>Activity levels</h4>
 <div id="alNotes"></div>
 <h4>Activity suggestion</h4>
-<p>From your Garmin data over the last 14 days: average daily steps (under 5,000 sedentary, under 7,500 light, under 12,000 moderate, under 15,000 very active, above that extra active) and exercise minutes per week (under 75, 150, 300, 450, above that). The two are averaged. It is a guide, not a measurement.</p>
+<p>From your Garmin data over the last 14 days: average daily steps (under 5,000 sedentary, under 7,500 light, under 12,000 moderate, under 15,000 very active, above that extra active) and workout minutes per week (under 75, 150, 300, 450, above that). The two are averaged. It is a guide, not a measurement.</p>
 <p>Calories and macros from the food chat are estimates made by an AI model. Portion sizes in photos are hard to judge, so correct them in the chat when you know better.</p>
 <p>Nutrition values from Open Food Facts are per 100 g and may be incomplete. Check labels you rely on. This site gives general estimates, not medical advice; speak to a doctor or dietitian before a large change in how you eat.</p>
 <svg class="foot-art" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -729,7 +729,7 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 <div class="slicer" id="actSlicer">Show the last <button type="button" aria-pressed="true" data-a="14">14 days</button><button type="button" aria-pressed="false" data-a="30">30 days</button></div>
 <div class="dash">
 <div class="viz c6"><div class="vh"><span>Active calories per day</span><span class="vn">from Garmin</span></div><div id="chKcal"></div></div>
-<div class="viz c6"><div class="vh"><span>Workout minutes per day</span><span class="vn">bars by workout type · dots = Garmin intensity minutes</span></div><div id="chWo"></div></div>
+<div class="viz c6"><div class="vh"><span>Workout minutes per day</span><span class="vn">bars by workout type · dashed line = plan</span></div><div id="chWo"></div></div>
 </div>
 <h2 class="tgh" id="perTitle">Last 2 weeks</h2>
 <div class="targets"><div class="tpanel"><h3>Movement</h3><div id="aMove"></div></div><div class="tpanel"><h3>Training</h3><div id="aTrain"></div></div></div>
@@ -743,7 +743,7 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 <div id="wlist"></div>
 </section>
 <div class="foot"><h3 class="fh">Goals on this page</h3>
-<p>10,000 steps a day is a common everyday goal, not a medical threshold. 150 intensity minutes a week matches the WHO recommendation of at least 150 minutes of moderate activity for adults (vigorous minutes count double, as Garmin counts them). Averages cover the period you select: daily figures are averaged per day, intensity minutes per week. Days with no synced Garmin data are left out of the averages.</p><p>The workout chart stacks each workout’s recorded duration by type. Garmin’s intensity minutes are a daily total and are not split by workout, so workout time is shown instead.</p><p>The activity level suggestion uses your last 14 days of steps and exercise minutes. It is a guide, not a measurement.</p>
+<p>10,000 steps a day is a common everyday goal, not a medical threshold. 150 workout minutes a week mirrors the WHO recommendation of at least 150 minutes of moderate activity for adults. Workout minutes are the total duration of the workouts you record on your watch, used as a stand-in for Garmin’s intensity minutes, which its Personal API does not share reliably. Averages cover the period you select: steps and active calories per day (days with no synced data are left out), workout minutes per week.</p><p>The workout chart stacks each workout’s recorded duration by type.</p><p>The activity level suggestion uses your last 14 days of steps and exercise minutes. It is a guide, not a measurement.</p>
 <h3 class="fh">Endurance score, load ratio and exercise load</h3>
 <p>Endurance score categories (Recreational to Elite) follow Garmin’s published ratings for your age and sex. Load ratio categories follow Garmin: Low below 0.8, Optimal 0.8 to 1.4, High 1.5 to 1.9, Very high 2.0 or more. When Garmin doesn’t send its own ratio, it is estimated as the last 7 days of exercise load divided by the weekly average of the last 4 weeks. Exercise load is split into low aerobic, high aerobic and anaerobic using each workout’s Training Effect label from Garmin, or its Training Effect scores, or its type as a last resort.</p>
 <h3 class="fh">Plan</h3>
@@ -817,8 +817,7 @@ var days=[];for(var i=0;i<14;i++)days.push(shift(iso(new Date()),-i));
 var steps=days.map(function(d){return gdaily[d]&&gdaily[d].steps}).filter(function(v){return v>0});
 var avgSteps=steps.length>=3?steps.reduce(function(a,b){return a+b},0)/steps.length:null;
 var mins=0,have=false;
-days.forEach(function(d){var g=gdaily[d];if(g&&g.intensity_min!=null){mins+=+g.intensity_min;have=true}});
-if(!have){gacts.forEach(function(a){if(days.indexOf(a.day)>=0){mins+=+a.duration_min||0;have=true}})}
+gacts.forEach(function(a){if(days.indexOf(a.day)>=0){mins+=+a.duration_min||0;have=true}});if(!have&&Object.keys(gdaily).length)have=true;
 var wk=have?mins/2:null,idx=[];
 if(avgSteps!=null)idx.push(avgSteps<5000?0:avgSteps<7500?1:avgSteps<12000?2:avgSteps<15000?3:4);
 if(wk!=null)idx.push(wk<75?0:wk<150?1:wk<300?2:wk<450?3:4);
@@ -878,7 +877,7 @@ renderSug();renderPlan(c)}
 function renderSug(){
 var s=suggest(),cur=LEVELS.find(function(l){return l.k===profile.activity}),h;
 if(!s)h='<span><b>Activity level:</b> sync Garmin on the Activity page and I’ll suggest your level from your steps and workouts.</span>';
-else{var why=[];if(s.avgSteps!=null)why.push("about "+r0(s.avgSteps)+" steps a day");if(s.wk!=null)why.push("about "+r0(s.wk)+" exercise minutes a week");
+else{var why=[];if(s.avgSteps!=null)why.push("about "+r0(s.avgSteps)+" steps a day");if(s.wk!=null)why.push("about "+r0(s.wk)+" workout minutes a week");
 var same=profile.activity===s.L.k;
 h='<span><b>Suggested activity level: '+s.L.n+'</b> (×'+s.L.f+'), from '+why.join(" and ")+' in your synced Garmin data over the last 14 days. '+(same?"This matches your setting.":cur?"Your setting is "+cur.n+".":"You haven’t picked a level yet.")+'</span>'+(same?"":'<button class="btn useSug" type="button">Use '+s.L.n+'</button>')}
 document.querySelectorAll(".sugbox").forEach(function(el){el.hidden=false;el.innerHTML=h});
@@ -982,9 +981,9 @@ function wtype(t){t=String(t||"").toLowerCase().replace(/_/g," ");for(var i=0;i<
 function stackWo(days){
 var per=days.map(function(d){var a=[0,0,0,0,0,0,0,0];gacts.forEach(function(x){if(x.day===d)a[wtype(x.type)]+=+x.duration_min||0});return a});
 var used=WT.map(function(w,j){return per.some(function(a){return a[j]>0})});
-if(!used.some(Boolean)&&!days.some(function(d){return gdaily[d]&&gdaily[d].intensity_min!=null}))return'<p class="soft">No workouts in this range yet.</p>';
-var im=days.map(function(d){return gdaily[d]&&gdaily[d].intensity_min!=null?+gdaily[d].intensity_min:null}),aimD=AIM_INT/7;
-var W=640,H=230,pl=46,pr=8,pt=14,pb=30,iw=W-pl-pr,ih=H-pt-pb,mx=Math.max.apply(null,per.map(function(a){return a.reduce(function(x,y){return x+y},0)}).concat(1,aimD*1.15,im.filter(function(v){return v!=null}).length?Math.max.apply(null,im.filter(function(v){return v!=null})):0));
+if(!used.some(Boolean))return'<p class="soft">No workouts in this range yet.</p>';
+var aimD=AIM_INT/7;
+var W=640,H=230,pl=46,pr=8,pt=14,pb=30,iw=W-pl-pr,ih=H-pt-pb,mx=Math.max.apply(null,per.map(function(a){return a.reduce(function(x,y){return x+y},0)}).concat(1,aimD*1.15));
 var y=function(v){return pt+ih*(1-v/mx)},bw=iw/days.length,step=days.length>16?3:days.length>10?2:1;
 var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Workout minutes per day by type">';
 for(var k=0;k<=4;k++){var v=mx*k/4;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="#4E2A68"/><text x="'+(pl-6)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#DDBCDA">'+r0(v)+'</text>'}
@@ -992,8 +991,8 @@ days.forEach(function(d,i){var a=per[i],x=pl+i*bw+bw*.16,w=bw*.68,acc=0;
 a.forEach(function(v,j){if(!v)return;var y1=y(acc+v),h=y(acc)-y1;s+='<rect x="'+x.toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(1,h).toFixed(1)+'" fill="'+WT[j][2]+'"><title>'+d+' '+WT[j][0]+': '+r0(v)+' min</title></rect>';acc+=v});
 if(i%step===0||i===days.length-1)s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#DDBCDA">'+d.slice(8)+'</text>'});
 s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(aimD).toFixed(1)+'" y2="'+y(aimD).toFixed(1)+'" stroke="#F3C969" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(W-pr)+'" y="'+(y(aimD)-6).toFixed(1)+'" text-anchor="end" font-size="12" font-weight="700" fill="#F3C969">plan '+r0(aimD)+' min a day</text>';
-days.forEach(function(d,i){var v=im[i];if(v==null)return;var cx=pl+i*bw+bw/2;s+='<circle cx="'+cx.toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="4.5" fill="#FFF0FA" stroke="#2A1240" stroke-width="2"><title>'+d+' intensity minutes: '+r0(v)+'</title></circle>'});
-return s+'</svg><div class="legend" style="margin-top:8px">'+WT.map(function(w,j){return used[j]?'<span><i style="background:'+w[2]+'"></i>'+w[0]+'</span>':''}).join("")+'<span><i style="background:#FFF0FA"></i>Intensity minutes</span><span><i class="dash"></i>Plan</span></div>'}
+
+return s+'</svg><div class="legend" style="margin-top:8px">'+WT.map(function(w,j){return used[j]?'<span><i style="background:'+w[2]+'"></i>'+w[0]+'</span>':''}).join("")+'<span><i class="dash"></i>Plan</span></div>'}
 var ES={male:[[20,[5000,5700,6300,7000,7600,8300]],[39,[5100,5800,6600,7300,8100,8800]],[44,[5100,5800,6500,7200,7900,8600]],[49,[5000,5700,6400,7000,7700,8400]],[54,[4900,5500,6100,6800,7400,8000]],[59,[4600,5100,5700,6200,6800,7300]],[64,[4300,4800,5300,5700,6200,6700]],[69,[4100,4500,4900,5400,5800,6200]],[74,[3800,4200,4600,4900,5300,5700]],[79,[3600,3900,4300,4600,5000,5300]],[999,[3300,3600,4000,4300,4700,5000]]],
 female:[[20,[4600,5100,5500,6000,6400,6900]],[39,[4700,5200,5700,6300,6800,7300]],[44,[4700,5200,5700,6200,6700,7200]],[49,[4600,5100,5600,6100,6600,7100]],[54,[4500,5000,5400,5900,6300,6800]],[59,[4300,4700,5100,5600,6000,6400]],[64,[4100,4500,4900,5300,5700,6100]],[69,[3800,4200,4600,4900,5300,5700]],[74,[3700,4100,4400,4800,5100,5500]],[79,[3500,3800,4200,4500,4900,5200]],[999,[3200,3500,3800,4100,4400,4700]]]};
 var ESN=["Recreational","Intermediate","Trained","Well trained","Expert","Superior","Elite"],ESC=["#FF6B6B","#FFB067","#F3C969","#8EF0C2","#5EC8D8","#C7A2FF","#FF7AC6"];
@@ -1036,18 +1035,18 @@ $("#aTrain").innerHTML=out;
 return{tot:tot,per:per,tr:tr,weekLoad:tot/N*7,chronWeek:chron>0?chron:null}}
 function renderActPlan(days,N,mv,tl){
 var nowInt=mv.intW,nowSteps=mv.steps,s=suggest(),lvl=s?s.L.n:null;
-$("#planSub").textContent=(lvl?"Your synced data currently suggests "+lvl+". ":"")+"Moderately active here means about 7,500 to 12,000 steps a day and 150 to 300 intensity minutes a week, held over a few weeks.";
+$("#planSub").textContent=(lvl?"Your synced data currently suggests "+lvl+". ":"")+"Moderately active here means about 7,500 to 12,000 steps a day and 150 to 300 workout minutes a week, held over a few weeks.";
 var aimW=AIM_INT,aimM=Math.round(aimW*30/7),cards=[];
-// 1 intensity minutes
+// 1 workout minutes
 var gap=nowInt!=null?Math.max(0,aimW-nowInt):null,wk=gap?Math.ceil(gap/20):0;
-cards.push(['Intensity minutes','<b>'+r0(aimW)+'</b> a week',
+cards.push(['Workout minutes','<b>'+r0(aimW)+'</b> a week',
 '<div class="tbt" aria-hidden="true"><i style="width:'+(nowInt!=null?Math.min(100,nowInt/aimW*100):0).toFixed(1)+'%"></i></div>',
 (nowInt!=null?'Now about '+r0(nowInt)+' a week. ':'')+'That’s about '+r0(aimW/7)+' a day, or '+r0(aimM)+' a month. 150 is the minimum for Moderately active; aiming a little higher keeps you there on lighter weeks.'+(gap?' Adding about 20 a week gets you there in roughly '+wk+(wk===1?' week.':' weeks.'):nowInt!=null?' You’re already there.':'')]);
 // 2 walking
 var sg=nowSteps!=null?Math.max(0,AIM_STEPS-nowSteps):null,wm=sg?Math.ceil(sg/100/5)*5:0;
 cards.push(['Walking','<b>'+r0(AIM_STEPS)+'+</b> steps a day',
 '<div class="tbt" aria-hidden="true"><i style="width:'+(nowSteps!=null?Math.min(100,nowSteps/AIM_STEPS*100):0).toFixed(1)+'%"></i></div>',
-(nowSteps!=null?'Now about '+r0(nowSteps)+' a day. ':'')+(sg?'Add about '+wm+' minutes of brisk walking a day (around 100 steps a minute). That’s '+r0(wm*7)+' minutes a week, and brisk walking also counts towards your intensity minutes.':nowSteps!=null?'You’re there. 10,000 a day is a good next step.':'Sync Garmin to see your steps.')]);
+(nowSteps!=null?'Now about '+r0(nowSteps)+' a day. ':'')+(sg?'Add about '+wm+' minutes of brisk walking a day (around 100 steps a minute). That’s '+r0(wm*7)+' minutes a week, and if you record those walks on your watch they count as workout minutes too.':nowSteps!=null?'You’re there. 10,000 a day is a good next step.':'Sync Garmin to see your steps.')]);
 // 3 mix
 var mins=[Math.round(aimW*.75),Math.round(aimW*.2),Math.round(aimW*.05)];
 var loadTxt='';
@@ -1063,7 +1062,7 @@ gauge(1.1,2.5,[[0.8,LRC[0]],[1.5,LRC[1]],[2,LRC[2]],[2.5,LRC[3]]]),
 $("#aPlan").innerHTML=cards.map(function(c){return'<div class="tpanel pc"><h3>'+c[0]+'</h3><div class="pcv">'+c[1]+'</div>'+c[2]+'<p>'+c[3]+'</p></div>'}).join("")}
 function renderDbg(d){var b=d.debug||{},w=d.warnings||[],el=$("#syncDbg");el.hidden=false;
 $("#syncDbgBody").innerHTML='<ul>'+
-'<li>Daily records from Garmin: <b>'+(b.daily_records!=null?b.daily_records:"?")+'</b> · with steps: <b>'+(b.days_with_steps!=null?b.days_with_steps:"?")+'</b> · with intensity minutes: <b>'+(b.days_with_intensity!=null?b.days_with_intensity:"?")+'</b>'+(b.steps_from_fallback?' (steps from Garmin’s step statistics)':'')+'</li>'+
+'<li>Daily records from Garmin: <b>'+(b.daily_records!=null?b.daily_records:"?")+'</b> · with steps: <b>'+(b.days_with_steps!=null?b.days_with_steps:"?")+'</b>'+(b.steps_from_fallback?' (steps from Garmin’s step statistics)':'')+'</li>'+
 '<li>Workouts: <b>'+(b.workouts!=null?b.workouts:(d.activities||[]).length)+'</b> · with exercise load: <b>'+(b.workouts_with_load!=null?b.workouts_with_load:"?")+'</b></li>'+
 '<li>Endurance score days: <b>'+((d.metrics&&d.metrics.endurance)||[]).length+'</b> · training status: <b>'+(d.metrics&&d.metrics.training?"yes":"no")+'</b></li>'+
 (b.daily_fields?'<li>Daily fields Garmin sent: '+esc(b.daily_fields.join(", "))+'</li>':'')+
@@ -1077,11 +1076,11 @@ $("#adpick").value=actDay;$("#adpick").max=tday;$("#anext").disabled=actDay>=tda
 var N=actN,days=[];for(var i=N-1;i>=0;i--)days.push(shift(actDay,-i));
 var g=function(d,k){return gdaily[d]&&gdaily[d][k]!=null?+gdaily[d][k]:null};
 renderActGame(days,days.slice(-7));
-var withInt=days.filter(function(d){return g(d,"intensity_min")!=null}),intW=withInt.length?withInt.reduce(function(s,d){return s+g(d,"intensity_min")},0)/withInt.length*7:null;
+var woTot=gacts.filter(function(a){return a.day>=days[0]&&a.day<=days[days.length-1]}).reduce(function(s,a){return s+(+a.duration_min||0)},0),intW=(gacts.length||Object.keys(gdaily).length)?woTot/N*7:null;
 var nAct=gacts.filter(function(a){return a.day>=days[0]}).length,actDays=days.filter(activeOn).length;
 var sv=avgOf(days.map(function(d){return g(d,"steps")})),ak=avgOf(days.map(function(d){return activeKcal(d)}));
 $("#perTitle").textContent=N===30?"This month":"Last 2 weeks";
-$("#aMove").innerHTML=arow("Average steps",sv,10000,"a day","min")+arow("Intensity minutes",intW,150,"a week (average)","min")+arow("Workouts",nAct,null,"in "+N+" days",null,actDays+" active "+(actDays===1?"day":"days")+" out of "+N)+arow("Active calories",ak,null,"kcal a day (average)");
+$("#aMove").innerHTML=arow("Average steps",sv,10000,"a day","min")+arow("Workout minutes",intW,150,"a week (average)","min")+arow("Workouts",nAct,null,"in "+N+" days",null,actDays+" active "+(actDays===1?"day":"days")+" out of "+N)+arow("Active calories",ak,null,"kcal a day (average)");
 $("#chKcal").innerHTML=vbars(days,days.map(function(d){return activeKcal(d)}),{unit:"kcal",label:"Active calories per day",color:"#F3C969"});
 $("#chWo").innerHTML=stackWo(days);
 var tl=renderTraining(days,N);renderActPlan(days,N,{intW:intW,steps:sv},tl);
