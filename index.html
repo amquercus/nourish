@@ -144,7 +144,7 @@ summary{cursor:pointer;font:700 14px var(--sans);letter-spacing:.12em;text-trans
 .dm{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
 .dr .del{margin-left:auto}
 .dr.tot{border-bottom:0;border-top:2px solid var(--green)}.dr.tot .dm{color:var(--ink)}
-@media(max-width:600px){.day{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:14px}.day h2{min-width:0;font-size:22px;flex:none}.day #dpick{grid-column:1/3;width:100%}.day #todayBtn{grid-column:3}.day #next{justify-self:end}.day .btn{padding:10px 16px}.chatbar .btn{padding:0 14px}.chatbar textarea{font-size:17px;padding:12px 14px}}
+@media(max-width:600px){.day{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:14px}.day h2{min-width:0;font-size:22px;flex:none}.day #dpick,.day #adpick{grid-column:1/3;width:100%}.day #todayBtn,.day #atodayBtn{grid-column:3}.day #next,.day #anext{justify-self:end}.day .btn{padding:10px 16px}.chatbar .btn{padding:0 14px}.chatbar textarea{font-size:17px;padding:12px 14px}}
 .pick{width:22px;height:22px;padding:0;accent-color:var(--green);cursor:pointer}
 .savebar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.savebar input{flex:1 1 200px}
 .meal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 0;border-bottom:1px solid #4E2A68}
@@ -498,6 +498,22 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 .sugbox{margin:0 0 16px;border:2px solid #8EF0C255;background:#2E1745}
 .sugbox b{color:#BFF7DE}
 @media(max-width:700px){.targets.one .tpanel #aMove{grid-template-columns:1fr}.targets.one .tb:nth-last-child(2){border-bottom:1px solid #4E2A6888}}
+
+/* training + plan */
+.dbg{margin:-6px 0 14px;font-size:15px;color:#DDBCDA}.dbg summary{min-height:36px;font:700 15px var(--sans)!important;color:#FFB3DE}
+.dbg ul{margin:6px 0 0;padding-left:20px}.dbg li{margin:3px 0;overflow-wrap:anywhere}
+.cat{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:6px;font:700 13px var(--sans);color:#2A1240;background:var(--c)}
+.gauge{position:relative;height:14px;margin:9px 0 5px;border-radius:4px;overflow:visible;background:#1A0B29}
+.gauge span{position:absolute;top:0;bottom:0;opacity:.85}.gauge span:first-child{border-radius:4px 0 0 4px}.gauge span:last-child{border-radius:0 4px 4px 0}
+.gauge i{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;background:#FFF0FA;border-radius:2px;box-shadow:0 0 0 2px #2A1240,0 0 10px #fff}
+.lsplit{display:flex;height:16px;margin:9px 0 6px;border-radius:4px;overflow:hidden;border:2px solid #6A3A8F;background:#1A0B29}
+.lsplit span{display:block;height:100%}
+.legend.sm{font-size:14px;gap:6px 14px}.legend.sm i{width:11px;height:11px}
+.legend i.dash{width:18px;height:0;border-radius:0;border-top:2px dashed #F3C969;vertical-align:4px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:10px}
+.pc .pcv{font-size:17px;color:#DDBCDA;margin:-2px 0 4px}.pc .pcv b{font-size:26px;color:#FFF0FA}
+.pc p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#F3DDF0}
+#metMsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -565,7 +581,7 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 </main>
 
 <div id="appView" hidden>
-<nav aria-label="Pages"><a href="#day" id="nDay">Today</a><a href="#garmin" id="nGar">Activity</a><button id="motion" type="button" aria-pressed="false">Pause motion</button><button id="out" type="button">Sign out</button></nav>
+<nav aria-label="Pages"><a href="#day" id="nDay">Today</a><a href="#garmin" id="nGar">Activity</a><button id="out" type="button">Sign out</button></nav>
 <main class="wrap">
 
 <div id="pgDay">
@@ -699,16 +715,28 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 <h2 id="actLabel">Activity</h2>
 <div class="syncbox"><label for="grange" class="sr">Days to fetch</label><select id="grange"><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><button class="btn" id="gsync" type="button">Sync Garmin</button></div>
 </div>
+<div class="day" id="aday">
+<button class="btn ghost" id="aprev" type="button" aria-label="Previous day">‹</button>
+<h2 id="adayLabel"></h2>
+<button class="btn ghost" id="anext" type="button" aria-label="Next day">›</button>
+<input type="date" id="adpick" aria-label="Choose a date for activity">
+<button class="btn ghost" id="atodayBtn" type="button">Today</button>
+</div>
 <div class="msg" id="syncMsg" role="status" style="margin:0 0 14px"></div>
+<details class="dbg" id="syncDbg" hidden><summary>Sync details</summary><div id="syncDbgBody"></div></details>
 <div class="sug sugbox" id="actSug" hidden></div>
 <div class="game" id="agame"></div>
 <div class="slicer" id="actSlicer">Show the last <button type="button" aria-pressed="true" data-a="14">14 days</button><button type="button" aria-pressed="false" data-a="30">30 days</button></div>
 <div class="dash">
 <div class="viz c6"><div class="vh"><span>Active calories per day</span><span class="vn">from Garmin</span></div><div id="chKcal"></div></div>
-<div class="viz c6"><div class="vh"><span>Workout minutes per day</span><span class="vn">split by workout type</span></div><div id="chWo"></div></div>
+<div class="viz c6"><div class="vh"><span>Workout minutes per day</span><span class="vn">bars by workout type · dots = Garmin intensity minutes</span></div><div id="chWo"></div></div>
 </div>
 <h2 class="tgh" id="perTitle">Last 2 weeks</h2>
-<div class="targets one"><div class="tpanel"><h3>Movement</h3><div id="aMove"></div></div></div>
+<div class="targets"><div class="tpanel"><h3>Movement</h3><div id="aMove"></div></div><div class="tpanel"><h3>Training</h3><div id="aTrain"></div></div></div>
+<div class="msg" id="metMsg" role="status"></div>
+<h2 class="tgh">Plan: Moderately active</h2>
+<p class="sub" id="planSub"></p>
+<div class="plans" id="aPlan"></div>
 </section>
 <section>
 <h2>Workouts</h2>
@@ -716,6 +744,10 @@ em,i,.deck,.plan-head span,.tx,.bub.typing{font-style:normal!important}
 </section>
 <div class="foot"><h3 class="fh">Goals on this page</h3>
 <p>10,000 steps a day is a common everyday goal, not a medical threshold. 150 intensity minutes a week matches the WHO recommendation of at least 150 minutes of moderate activity for adults (vigorous minutes count double, as Garmin counts them). Averages cover the period you select: daily figures are averaged per day, intensity minutes per week. Days with no synced Garmin data are left out of the averages.</p><p>The workout chart stacks each workout’s recorded duration by type. Garmin’s intensity minutes are a daily total and are not split by workout, so workout time is shown instead.</p><p>The activity level suggestion uses your last 14 days of steps and exercise minutes. It is a guide, not a measurement.</p>
+<h3 class="fh">Endurance score, load ratio and exercise load</h3>
+<p>Endurance score categories (Recreational to Elite) follow Garmin’s published ratings for your age and sex. Load ratio categories follow Garmin: Low below 0.8, Optimal 0.8 to 1.4, High 1.5 to 1.9, Very high 2.0 or more. When Garmin doesn’t send its own ratio, it is estimated as the last 7 days of exercise load divided by the weekly average of the last 4 weeks. Exercise load is split into low aerobic, high aerobic and anaerobic using each workout’s Training Effect label from Garmin, or its Training Effect scores, or its type as a last resort.</p>
+<h3 class="fh">Plan</h3>
+<p>Targets match this site’s activity levels: Moderately active is about 7,500 to 12,000 steps a day and 150 to 300 exercise minutes a week. The plan aims for 180 minutes so lighter weeks still count. Brisk walking is about 100 steps a minute, which research links to moderate intensity. The 75 / 20 / 5 mix leans on mostly easy training with some hard work, in line with research on “80/20” polarised training; it is a general guide, not a prescription. Garmin’s own load targets are shown instead when Garmin shares them.</p>
 <p>An active day earns +25 XP on the Today page: 10,000 steps or more, or any workout recorded by Garmin.</p>
 <h3 class="fh">About the Garmin connection</h3>
 <p>Sync Garmin uses your own Garmin Personal API key, which is kept as a secret in your Supabase project and never in this web page. Each sync fetches fresh data from Garmin and saves it privately in your account. The activity suggestion and calorie figures on the Today page use whatever is saved here.</p></div>
@@ -750,7 +782,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,aut
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sb.auth.getSession()});
 
-var user=null,profile={height_cm:"",weight_kg:"",age:"",sex:"",activity:"",goal:"",goal_weight:"",weeks:"",rate:""},day=iso(new Date()),foods=[],gdaily={},gacts=[],off=[],saveT=null;
+var gmet={},metReady=true,colReady=true,user=null,profile={height_cm:"",weight_kg:"",age:"",sex:"",activity:"",goal:"",goal_weight:"",weeks:"",rate:""},day=iso(new Date()),foods=[],gdaily={},gacts=[],off=[],saveT=null;
 
 function dbErr(e){var m=(e&&e.message)||String(e);
 if(/does not exist|schema cache|permission denied|column/i.test(m))return m+" — run the setup SQL in Supabase (see the instructions) and reload.";return m}
@@ -943,23 +975,106 @@ vals.forEach(function(v,i){var h=v?Math.max(3,(H-48)*v/mx):0,x=pad+i*bw+4;
 s+='<rect x="'+x+'" y="'+(H-26-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="4" fill="#FF9BD2"><title>'+labels[i]+': '+(v?r0(v):"no data")+'</title></rect><text x="'+(x+(bw-8)/2)+'" y="'+(H-9)+'" text-anchor="middle" font-size="11" fill="#DDBCDA">'+labels[i].slice(8)+'</text>'});
 return s+'<text x="0" y="13" font-size="12" fill="#DDBCDA">'+r0(mx)+'</text></svg>'}
 function avgOf(a){a=a.filter(function(v){return v!=null&&!isNaN(v)});return a.length?a.reduce(function(x,y){return x+(+y)},0)/a.length:null}
-var actN=14;
+var actN=14,actDay=iso(new Date());
+function gotoActDay(d){var t=iso(new Date());if(!d||d>t)d=t;actDay=d;renderGarmin()}
 var WT=[["Run",/run|jog|treadmill/,"#FF7AC6"],["HIIT",/hiit|interval|cardio|bootcamp/,"#FFB067"],["Strength",/strength|weight|gym|lift/,"#C7A2FF"],["Walk",/walk|hik/,"#8EF0C2"],["Cycle",/cycl|bik|ride|spin/,"#5EC8D8"],["Swim",/swim/,"#7FA8FF"],["Yoga",/yoga|pilates|stretch|breath/,"#F3C969"],["Other",/./,"#B89AB8"]];
 function wtype(t){t=String(t||"").toLowerCase().replace(/_/g," ");for(var i=0;i<WT.length;i++)if(WT[i][1].test(t))return i;return WT.length-1}
 function stackWo(days){
 var per=days.map(function(d){var a=[0,0,0,0,0,0,0,0];gacts.forEach(function(x){if(x.day===d)a[wtype(x.type)]+=+x.duration_min||0});return a});
 var used=WT.map(function(w,j){return per.some(function(a){return a[j]>0})});
-if(!used.some(Boolean))return'<p class="soft">No workouts in this range yet.</p>';
-var W=640,H=230,pl=46,pr=8,pt=14,pb=30,iw=W-pl-pr,ih=H-pt-pb,mx=Math.max.apply(null,per.map(function(a){return a.reduce(function(x,y){return x+y},0)}).concat(1));
+if(!used.some(Boolean)&&!days.some(function(d){return gdaily[d]&&gdaily[d].intensity_min!=null}))return'<p class="soft">No workouts in this range yet.</p>';
+var im=days.map(function(d){return gdaily[d]&&gdaily[d].intensity_min!=null?+gdaily[d].intensity_min:null}),aimD=AIM_INT/7;
+var W=640,H=230,pl=46,pr=8,pt=14,pb=30,iw=W-pl-pr,ih=H-pt-pb,mx=Math.max.apply(null,per.map(function(a){return a.reduce(function(x,y){return x+y},0)}).concat(1,aimD*1.15,im.filter(function(v){return v!=null}).length?Math.max.apply(null,im.filter(function(v){return v!=null})):0));
 var y=function(v){return pt+ih*(1-v/mx)},bw=iw/days.length,step=days.length>16?3:days.length>10?2:1;
 var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Workout minutes per day by type">';
 for(var k=0;k<=4;k++){var v=mx*k/4;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="#4E2A68"/><text x="'+(pl-6)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#DDBCDA">'+r0(v)+'</text>'}
 days.forEach(function(d,i){var a=per[i],x=pl+i*bw+bw*.16,w=bw*.68,acc=0;
 a.forEach(function(v,j){if(!v)return;var y1=y(acc+v),h=y(acc)-y1;s+='<rect x="'+x.toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(1,h).toFixed(1)+'" fill="'+WT[j][2]+'"><title>'+d+' '+WT[j][0]+': '+r0(v)+' min</title></rect>';acc+=v});
 if(i%step===0||i===days.length-1)s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#DDBCDA">'+d.slice(8)+'</text>'});
-return s+'</svg><div class="legend" style="margin-top:8px">'+WT.map(function(w,j){return used[j]?'<span><i style="background:'+w[2]+'"></i>'+w[0]+'</span>':''}).join("")+'</div>'}
+s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(aimD).toFixed(1)+'" y2="'+y(aimD).toFixed(1)+'" stroke="#F3C969" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(W-pr)+'" y="'+(y(aimD)-6).toFixed(1)+'" text-anchor="end" font-size="12" font-weight="700" fill="#F3C969">plan '+r0(aimD)+' min a day</text>';
+days.forEach(function(d,i){var v=im[i];if(v==null)return;var cx=pl+i*bw+bw/2;s+='<circle cx="'+cx.toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="4.5" fill="#FFF0FA" stroke="#2A1240" stroke-width="2"><title>'+d+' intensity minutes: '+r0(v)+'</title></circle>'});
+return s+'</svg><div class="legend" style="margin-top:8px">'+WT.map(function(w,j){return used[j]?'<span><i style="background:'+w[2]+'"></i>'+w[0]+'</span>':''}).join("")+'<span><i style="background:#FFF0FA"></i>Intensity minutes</span><span><i class="dash"></i>Plan</span></div>'}
+var ES={male:[[20,[5000,5700,6300,7000,7600,8300]],[39,[5100,5800,6600,7300,8100,8800]],[44,[5100,5800,6500,7200,7900,8600]],[49,[5000,5700,6400,7000,7700,8400]],[54,[4900,5500,6100,6800,7400,8000]],[59,[4600,5100,5700,6200,6800,7300]],[64,[4300,4800,5300,5700,6200,6700]],[69,[4100,4500,4900,5400,5800,6200]],[74,[3800,4200,4600,4900,5300,5700]],[79,[3600,3900,4300,4600,5000,5300]],[999,[3300,3600,4000,4300,4700,5000]]],
+female:[[20,[4600,5100,5500,6000,6400,6900]],[39,[4700,5200,5700,6300,6800,7300]],[44,[4700,5200,5700,6200,6700,7200]],[49,[4600,5100,5600,6100,6600,7100]],[54,[4500,5000,5400,5900,6300,6800]],[59,[4300,4700,5100,5600,6000,6400]],[64,[4100,4500,4900,5300,5700,6100]],[69,[3800,4200,4600,4900,5300,5700]],[74,[3700,4100,4400,4800,5100,5500]],[79,[3500,3800,4200,4500,4900,5200]],[999,[3200,3500,3800,4100,4400,4700]]]};
+var ESN=["Recreational","Intermediate","Trained","Well trained","Expert","Superior","Elite"],ESC=["#FF6B6B","#FFB067","#F3C969","#8EF0C2","#5EC8D8","#C7A2FF","#FF7AC6"];
+function esBounds(){var a=+profile.age||30,t=ES[profile.sex==="male"?"male":"female"];for(var i=0;i<t.length;i++)if(a<=t[i][0])return t[i][1];return t[t.length-1][1]}
+function esClass(v){var b=esBounds(),c=0;b.forEach(function(x,i){if(v>=x)c=i+1});return c}
+function lrClass(r){return r<0.8?0:r<1.5?1:r<2?2:3}
+var LRN=["Low","Optimal","High","Very high"],LRC=["#C7A2FF","#8EF0C2","#F3C969","#FFB067"];
+var LCAT=["Low aerobic","High aerobic","Anaerobic"],LCC=["#8EF0C2","#FF7AC6","#FFB067"];
+function loadCat(a){var l=String(a.te_label||"").toUpperCase();
+if(/RECOVERY|BASE/.test(l))return 0;if(/TEMPO|THRESHOLD|VO2/.test(l))return 1;if(/ANAEROBIC|SPRINT/.test(l))return 2;
+var an=+a.anaerobic_te||0,ae=+a.aerobic_te||0;if(an>=2)return 2;if(ae>=3)return 1;if(ae>0)return 0;
+var w=wtype(a.type);return w===1?2:(w===0||w===2||w===4||w===5)?1:0}
+var AIM_INT=180,AIM_STEPS=7500;
+function gauge(val,max,zones,marker){var h='<div class="gauge" aria-hidden="true">';var prev=0;zones.forEach(function(z){h+='<span style="left:'+(prev/max*100).toFixed(1)+'%;width:'+((Math.min(z[0],max)-prev)/max*100).toFixed(1)+'%;background:'+z[1]+'"></span>';prev=Math.min(z[0],max)});
+return h+(val!=null?'<i style="left:'+Math.min(100,Math.max(0,val/max*100)).toFixed(1)+'%"></i>':'')+'</div>'}
+function trow(lab,valHtml,chip,col,body,sub){return'<div class="tb tr"><div class="tbh"><span class="tbl">'+lab+'</span><span class="tbn">'+valHtml+(chip?' <span class="cat" style="--c:'+col+'">'+chip+'</span>':'')+'</span></div>'+(body||'')+(sub?'<small>'+sub+'</small>':'')+'</div>'}
+function nice(s){return String(s||"").toLowerCase().replace(/_/g," ").replace(/^./,function(c){return c.toUpperCase()})}
+function renderTraining(days,N){
+var first=days[0],last=days[days.length-1],out="";
+// endurance score
+var es=days.map(function(d){return gmet[d]&&gmet[d].endurance_score!=null?+gmet[d].endurance_score:null}).filter(function(v){return v!=null});
+if(es.length){var cur=es[es.length-1],avg=es.reduce(function(a,b){return a+b},0)/es.length,c=esClass(cur),b=esBounds(),lo=b[0]-700,top=b[5]+700;
+var z=b.map(function(x,i){return[x-lo,ESC[i]]}).concat([[top-lo,ESC[6]]]);
+out+=trow("Endurance score",'<b>'+r0(cur)+'</b>',ESN[c],ESC[c],gauge(Math.max(0,cur-lo),top-lo,z),'Average '+r0(avg)+' over the period · '+(c<6?r0(b[c]-cur)+' to '+ESN[c+1]:'top category')+' · categories for your age and sex')}
+else out+=trow("Endurance score",'<b>–</b>',null,null,'',metReady?'Not synced. Garmin’s Personal API may not share it. Press Sync Garmin to check; “Sync details” will say.':'Run the new setup SQL so endurance score can be saved.');
+// load ratio
+var tr=null;for(var i=days.length-1;i>=0;i--){var x=gmet[days[i]];if(x&&x.training&&x.training.ratio!=null){tr=x.training;break}}
+var withLoad=gacts.filter(function(a){return a.exercise_load!=null});
+var today=last,acute=0,chron=0;withLoad.forEach(function(a){if(a.day>today)return;if(a.day>shift(today,-7))acute+=+a.exercise_load;if(a.day>shift(today,-28))chron+=+a.exercise_load});chron=chron/4;
+var ratio=tr?+tr.ratio:(chron>0&&withLoad.some(function(a){return a.day<=shift(today,-21)})?acute/chron:null),src=tr?"from Garmin":"estimated from your workouts: last 7 days ÷ weekly average of the last 4 weeks";
+if(ratio!=null){var lc=lrClass(ratio);out+=trow("Load ratio",'<b>'+ratio.toFixed(1)+'</b>',LRN[lc],LRC[lc],gauge(ratio,2.5,[[0.8,LRC[0]],[1.5,LRC[1]],[2,LRC[2]],[2.5,LRC[3]]]),(tr&&tr.acute!=null?'Acute '+r0(tr.acute)+' · chronic '+r0(tr.chronic)+' · ':'')+src)}
+else out+=trow("Load ratio",'<b>–</b>',null,null,'',withLoad.length?'Needs about 3–4 weeks of workouts with exercise load.':'No exercise load synced yet.');
+// exercise load in period
+var per=[0,0,0],tot=0;gacts.forEach(function(a){if(a.day>=first&&a.day<=last&&a.exercise_load!=null){var c=loadCat(a);per[c]+=+a.exercise_load;tot+=+a.exercise_load}});
+if(tot>0){var bar='<div class="lsplit" aria-hidden="true">'+per.map(function(v,i){return v?'<span style="width:'+(v/tot*100).toFixed(1)+'%;background:'+LCC[i]+'"></span>':''}).join("")+'</div><div class="legend sm">'+per.map(function(v,i){return'<span><i style="background:'+LCC[i]+'"></i>'+LCAT[i]+' <b>'+Math.round(v/tot*100)+'%</b> · '+r0(v)+'</span>'}).join("")+'</div>';
+var g=tr&&tr.targets?tr:null;
+out+=trow("Exercise load",'<b>'+r0(tot)+'</b> in '+N+' days',null,null,bar,'About '+r0(tot/N*7)+' a week'+(g&&g.feedback?' · Garmin says: '+esc(nice(g.feedback)):''))}
+else out+=trow("Exercise load",'<b>–</b>',null,null,'',gacts.length?'Your synced workouts have no exercise load. '+(colReady?'Sync again to fetch it.':'Run the new setup SQL so it can be saved.'):'No workouts in this period.');
+$("#aTrain").innerHTML=out;
+return{tot:tot,per:per,tr:tr,weekLoad:tot/N*7,chronWeek:chron>0?chron:null}}
+function renderActPlan(days,N,mv,tl){
+var nowInt=mv.intW,nowSteps=mv.steps,s=suggest(),lvl=s?s.L.n:null;
+$("#planSub").textContent=(lvl?"Your synced data currently suggests "+lvl+". ":"")+"Moderately active here means about 7,500 to 12,000 steps a day and 150 to 300 intensity minutes a week, held over a few weeks.";
+var aimW=AIM_INT,aimM=Math.round(aimW*30/7),cards=[];
+// 1 intensity minutes
+var gap=nowInt!=null?Math.max(0,aimW-nowInt):null,wk=gap?Math.ceil(gap/20):0;
+cards.push(['Intensity minutes','<b>'+r0(aimW)+'</b> a week',
+'<div class="tbt" aria-hidden="true"><i style="width:'+(nowInt!=null?Math.min(100,nowInt/aimW*100):0).toFixed(1)+'%"></i></div>',
+(nowInt!=null?'Now about '+r0(nowInt)+' a week. ':'')+'That’s about '+r0(aimW/7)+' a day, or '+r0(aimM)+' a month. 150 is the minimum for Moderately active; aiming a little higher keeps you there on lighter weeks.'+(gap?' Adding about 20 a week gets you there in roughly '+wk+(wk===1?' week.':' weeks.'):nowInt!=null?' You’re already there.':'')]);
+// 2 walking
+var sg=nowSteps!=null?Math.max(0,AIM_STEPS-nowSteps):null,wm=sg?Math.ceil(sg/100/5)*5:0;
+cards.push(['Walking','<b>'+r0(AIM_STEPS)+'+</b> steps a day',
+'<div class="tbt" aria-hidden="true"><i style="width:'+(nowSteps!=null?Math.min(100,nowSteps/AIM_STEPS*100):0).toFixed(1)+'%"></i></div>',
+(nowSteps!=null?'Now about '+r0(nowSteps)+' a day. ':'')+(sg?'Add about '+wm+' minutes of brisk walking a day (around 100 steps a minute). That’s '+r0(wm*7)+' minutes a week, and brisk walking also counts towards your intensity minutes.':nowSteps!=null?'You’re there. 10,000 a day is a good next step.':'Sync Garmin to see your steps.')]);
+// 3 mix
+var mins=[Math.round(aimW*.75),Math.round(aimW*.2),Math.round(aimW*.05)];
+var loadTxt='';
+if(tl.tr&&tl.tr.targets&&tl.tr.targets.low&&tl.tr.targets.low[0]!=null){var T=tl.tr.targets;loadTxt='Garmin’s 4-week load targets for you: low aerobic '+r0(T.low[0])+'–'+r0(T.low[1])+', high aerobic '+r0(T.high[0])+'–'+r0(T.high[1])+', anaerobic '+r0(T.anaerobic[0])+'–'+r0(T.anaerobic[1])+'. About a quarter of each per week.'}
+else if(tl.weekLoad>0){var tw=tl.weekLoad*1.1;loadTxt='Exercise load: aim for about '+r0(tw)+' a week ('+r0(tw*30/7)+' a month), split about '+r0(tw*.75)+' low aerobic, '+r0(tw*.2)+' high aerobic and '+r0(tw*.05)+' anaerobic. That’s 10% above your current weekly average.'}
+cards.push(['Weekly mix','<b>75 / 20 / 5</b> %',
+'<div class="lsplit" aria-hidden="true"><span style="width:75%;background:'+LCC[0]+'"></span><span style="width:20%;background:'+LCC[1]+'"></span><span style="width:5%;background:'+LCC[2]+'"></span></div>',
+'Of your '+aimW+' minutes a week: about '+mins[0]+' easy (low aerobic: brisk walks, easy cycling or jogging), '+mins[1]+' hard (high aerobic: steady runs, tempo) and '+mins[2]+' very hard (anaerobic: HIIT, sprints). A month is about '+Math.round(mins[0]*30/7)+' / '+Math.round(mins[1]*30/7)+' / '+Math.round(mins[2]*30/7)+'. '+loadTxt]);
+// 4 pace
+cards.push(['Build up safely','Load ratio <b>0.8–1.4</b>',
+gauge(1.1,2.5,[[0.8,LRC[0]],[1.5,LRC[1]],[2,LRC[2]],[2.5,LRC[3]]]),
+'Increase gradually. Garmin calls a load ratio of 0.8 to 1.4 Optimal, meaning your last week is in line with your 4-week average. Above 1.5 means you’ve ramped up faster than you’re used to, so ease off for a few days.'+(tl.chronWeek?' For you, staying under about '+r0(tl.chronWeek*1.4)+' exercise load in a week keeps you Optimal.':'')]);
+$("#aPlan").innerHTML=cards.map(function(c){return'<div class="tpanel pc"><h3>'+c[0]+'</h3><div class="pcv">'+c[1]+'</div>'+c[2]+'<p>'+c[3]+'</p></div>'}).join("")}
+function renderDbg(d){var b=d.debug||{},w=d.warnings||[],el=$("#syncDbg");el.hidden=false;
+$("#syncDbgBody").innerHTML='<ul>'+
+'<li>Daily records from Garmin: <b>'+(b.daily_records!=null?b.daily_records:"?")+'</b> · with steps: <b>'+(b.days_with_steps!=null?b.days_with_steps:"?")+'</b> · with intensity minutes: <b>'+(b.days_with_intensity!=null?b.days_with_intensity:"?")+'</b>'+(b.steps_from_fallback?' (steps from Garmin’s step statistics)':'')+'</li>'+
+'<li>Workouts: <b>'+(b.workouts!=null?b.workouts:(d.activities||[]).length)+'</b> · with exercise load: <b>'+(b.workouts_with_load!=null?b.workouts_with_load:"?")+'</b></li>'+
+'<li>Endurance score days: <b>'+((d.metrics&&d.metrics.endurance)||[]).length+'</b> · training status: <b>'+(d.metrics&&d.metrics.training?"yes":"no")+'</b></li>'+
+(b.daily_fields?'<li>Daily fields Garmin sent: '+esc(b.daily_fields.join(", "))+'</li>':'')+
+(w.length?'<li>Not provided: '+esc(w.join("; "))+'</li>':'')+
+(!metReady||!colReady?'<li><b>Run the new setup SQL</b> so endurance, load and Training Effect can be saved.</li>':'')+'</ul>';
+if(b.daily_records&&!b.days_with_steps)el.open=true}
 function renderGarmin(){
-var N=actN,days=[];for(var i=N-1;i>=0;i--)days.push(shift(iso(new Date()),-i));
+var tday=iso(new Date());if(actDay>tday)actDay=tday;
+$("#adayLabel").textContent=fromIso(actDay).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(actDay===tday?" · Today":"");
+$("#adpick").value=actDay;$("#adpick").max=tday;$("#anext").disabled=actDay>=tday;
+var N=actN,days=[];for(var i=N-1;i>=0;i--)days.push(shift(actDay,-i));
 var g=function(d,k){return gdaily[d]&&gdaily[d][k]!=null?+gdaily[d][k]:null};
 renderActGame(days,days.slice(-7));
 var withInt=days.filter(function(d){return g(d,"intensity_min")!=null}),intW=withInt.length?withInt.reduce(function(s,d){return s+g(d,"intensity_min")},0)/withInt.length*7:null;
@@ -969,6 +1084,8 @@ $("#perTitle").textContent=N===30?"This month":"Last 2 weeks";
 $("#aMove").innerHTML=arow("Average steps",sv,10000,"a day","min")+arow("Intensity minutes",intW,150,"a week (average)","min")+arow("Workouts",nAct,null,"in "+N+" days",null,actDays+" active "+(actDays===1?"day":"days")+" out of "+N)+arow("Active calories",ak,null,"kcal a day (average)");
 $("#chKcal").innerHTML=vbars(days,days.map(function(d){return activeKcal(d)}),{unit:"kcal",label:"Active calories per day",color:"#F3C969"});
 $("#chWo").innerHTML=stackWo(days);
+var tl=renderTraining(days,N);renderActPlan(days,N,{intW:intW,steps:sv},tl);
+$("#metMsg").textContent=(!metReady||!colReady)?"Run the new setup SQL in Supabase to save endurance score, load and Training Effect, then sync again.":"";
 var as=gacts.slice().sort(function(a,b){return(b.started||b.day)>(a.started||a.day)?1:-1}).slice(0,30);
 $("#wlist").innerHTML=as.length?'<div class="wos">'+as.map(function(a){var t=String(a.type||"Activity").replace(/_/g," ");t=t.charAt(0).toUpperCase()+t.slice(1);t=t.replace(/\bhiit\b/i,"HIIT");
 var st=[];if(a.duration_min!=null)st.push('<span><b>'+r0(a.duration_min)+'</b> min</span>');if(a.distance_km)st.push('<span><b>'+r1(a.distance_km)+'</b> km</span>');if(a.kcal!=null)st.push('<span><b>'+r0(a.kcal)+'</b> kcal</span>');if(a.avg_hr!=null)st.push('<span><b>'+r0(a.avg_hr)+'</b> bpm avg</span>');
@@ -985,14 +1102,14 @@ var val=v==null?"–":(kind==="sleep"||lab==="Average sleep"?r1(v):r0(v));
 return'<div class="tb '+cls+'"><div class="tbh"><span class="tbl">'+lab+'</span><span class="tbn"><b>'+val+'</b>'+(target?' / '+(kind==="sleep"?r1(target):r0(target)):'')+' '+unit+'</span></div>'+(target?'<div class="tbt" aria-hidden="true"><i style="width:'+Math.min(100,pct*100).toFixed(1)+'%"></i></div>':'')+(txt?'<small>'+txt+'</small>':'')+'</div>'}
 var STAR='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="s1" d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/><path class="s2" d="M12 6l1.6 3.4 3.7.5-2.7 2.5.7 3.6-3.3-1.8z"/></svg>';
 function renderActGame(days,last7){
-var today=iso(new Date()),gs=gdaily[today]&&gdaily[today].steps!=null?+gdaily[today].steps:null,pct=gs!=null?Math.min(100,gs/100):0,act7=0,wk="",lb=["S","M","T","W","T","F","S"];
+var today=actDay,isT=actDay===iso(new Date()),gs=gdaily[today]&&gdaily[today].steps!=null?+gdaily[today].steps:null,pct=gs!=null?Math.min(100,gs/100):0,act7=0,wk="",lb=["S","M","T","W","T","F","S"];
 for(var i=6;i>=0;i--){var d=shift(today,-i),on=activeOn(d);if(on)act7++;wk+='<div class="wd'+(on?" lit":"")+(d===today?" now":"")+'"><span class="fx star">'+STAR+'</span><small>'+lb[fromIso(d).getDay()]+'</small></div>'}
 var todayWo=gacts.filter(function(a){return a.day===today}).length,chips=[];
 if(gs!=null&&gs>=10000)chips.push('<span class="chip act">+'+XP_ACT+' XP 10k steps</span>');
 else if(todayWo)chips.push('<span class="chip act">+'+XP_ACT+' XP workout</span>');
 else chips.push('<span class="chip dim">10,000 steps or a workout = +'+XP_ACT+' XP</span>');
-$("#agame").innerHTML='<div class="lvl"><div class="lvb abox" aria-hidden="true">👟</div><div class="lvt"><b>Today’s steps</b><div class="xpbar" role="progressbar" aria-label="Steps towards 10,000" aria-valuenow="'+Math.round(pct)+'" aria-valuemin="0" aria-valuemax="100" aria-valuetext="'+(gs!=null?r0(gs):0)+' of 10,000 steps"><i style="width:0%" data-w="'+pct+'"></i></div><small><span class="num">'+(gs!=null?r0(gs):"–")+'</span> / 10,000'+(gs!=null&&gs<10000?' · '+r0(10000-gs)+' to go':'')+(gs==null?' · sync Garmin to see today':'')+'</small><div class="chips">'+chips.join("")+'</div></div></div>'+
-'<div class="streak astreak'+(act7?"":" off")+'"><span class="big fx star">'+STAR+'</span><div><b class="num">'+act7+'</b><small>active '+(act7===1?"day":"days")+' this week</small></div></div>'+
+$("#agame").innerHTML='<div class="lvl"><div class="lvb abox" aria-hidden="true">👟</div><div class="lvt"><b>'+(isT?'Today’s steps':'Steps on '+fromIso(today).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))+'</b><div class="xpbar" role="progressbar" aria-label="Steps towards 10,000" aria-valuenow="'+Math.round(pct)+'" aria-valuemin="0" aria-valuemax="100" aria-valuetext="'+(gs!=null?r0(gs):0)+' of 10,000 steps"><i style="width:0%" data-w="'+pct+'"></i></div><small><span class="num">'+(gs!=null?r0(gs):"–")+'</span> / 10,000'+(gs!=null&&gs<10000?' · '+r0(10000-gs)+' to go':'')+(gs==null?(isT?' · sync Garmin to see today':' · no data for this day'):'')+'</small><div class="chips">'+chips.join("")+'</div></div></div>'+
+'<div class="streak astreak'+(act7?"":" off")+'"><span class="big fx star">'+STAR+'</span><div><b class="num">'+act7+'</b><small>active '+(act7===1?"day":"days")+(isT?' this week':' in the 7 days to '+fromIso(today).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</small></div></div>'+
 '<div class="week"><div class="wk" role="img" aria-label="Active on '+act7+' of the last 7 days">'+wk+'</div></div>';
 var xb=$("#agame .xpbar i");requestAnimationFrame(function(){requestAnimationFrame(function(){xb.style.width=xb.dataset.w+"%"})});
 requestAnimationFrame(function(){document.querySelectorAll("#pgGarmin .tbt i").forEach(function(el){if(RM||PAUSED)return;var w=el.dataset.w||(el.dataset.w=el.style.width);el.style.width="0";el.getBoundingClientRect();requestAnimationFrame(function(){el.style.width=w})})})}
@@ -1019,7 +1136,9 @@ var from=shift(iso(new Date()),-120);
 var a=await sb.from("garmin_daily").select("*").gte("day",from);
 var b=await sb.from("garmin_activities").select("*").gte("day",from).order("day",{ascending:false}).limit(500);
 if(a.error)say("#syncMsg",dbErr(a.error),1);
-gdaily={};(a.data||[]).forEach(function(x){gdaily[x.day]=x});gacts=b.data||[]}
+gdaily={};(a.data||[]).forEach(function(x){gdaily[x.day]=x});gacts=b.data||[];
+var m=await sb.from("garmin_metrics").select("*").gte("day",from);
+gmet={};metReady=!m.error;(m.data||[]).forEach(function(x){gmet[x.day]=x})}
 async function gotoDay(d){
 var today=iso(new Date());if(!d||d>today)d=today;day=d;picked={};say("#fmsg","");
 foods=[];renderDay();await loadFoods();renderDay()}
@@ -1277,8 +1396,18 @@ var cols=["steps","distance_km","active_kcal","total_kcal","floors","intensity_m
 var rows=days.map(function(x){var old=gdaily[x.day]||{},o={user_id:user.id,day:x.day};
 cols.forEach(function(c){o[c]=x[c]!=null?x[c]:(old[c]!=null?old[c]:null)});return o});
 for(var i=0;i<rows.length;i+=100){var u=await sb.from("garmin_daily").upsert(rows.slice(i,i+100),{onConflict:"user_id,day"});if(u.error)throw u.error}
-var arows=acts.map(function(a){return{user_id:user.id,day:a.day,started:a.started,type:a.type||"activity",title:a.title||"",duration_min:a.duration_min,distance_km:a.distance_km,kcal:a.kcal,avg_hr:a.avg_hr,max_hr:a.max_hr}});
-for(var j=0;j<arows.length;j+=100){var v=await sb.from("garmin_activities").upsert(arows.slice(j,j+100),{onConflict:"user_id,started,type",ignoreDuplicates:true});if(v.error)throw v.error}
+var base=function(a){return{user_id:user.id,day:a.day,started:a.started,type:a.type||"activity",title:a.title||"",duration_min:a.duration_min,distance_km:a.distance_km,kcal:a.kcal,avg_hr:a.avg_hr,max_hr:a.max_hr}};
+var arows=acts.map(function(a){return Object.assign(base(a),{exercise_load:a.exercise_load==null?null:a.exercise_load,aerobic_te:a.aerobic_te==null?null:a.aerobic_te,anaerobic_te:a.anaerobic_te==null?null:a.anaerobic_te,te_label:a.te_label||null})});
+colReady=true;
+for(var j=0;j<arows.length;j+=100){var v=await sb.from("garmin_activities").upsert(arows.slice(j,j+100),{onConflict:"user_id,started,type"});
+if(v.error&&/column|schema cache/i.test(v.error.message||"")){colReady=false;v=await sb.from("garmin_activities").upsert(acts.slice(j,j+100).map(base),{onConflict:"user_id,started,type"})}
+if(v.error)throw v.error}
+var met=d.metrics||{},mm={};
+(met.endurance||[]).forEach(function(e){if(e&&e.day&&e.score!=null)mm[e.day]=Object.assign(mm[e.day]||{user_id:user.id,day:e.day},{endurance_score:e.score,endurance_class:e.classification==null?null:e.classification})});
+if(met.training&&met.training.day){var td=met.training.day;mm[td]=Object.assign(mm[td]||{user_id:user.id,day:td},{training:met.training})}
+var mrows=Object.values(mm);metReady=true;
+if(mrows.length){var mu=await sb.from("garmin_metrics").upsert(mrows,{onConflict:"user_id,day"});if(mu.error)metReady=false}
+renderDbg(d);
 await loadGarmin();renderAll();fillGDay();
 var w=(d.warnings||[]).length?" Garmin did not provide: "+d.warnings.join("; ")+".":"";
 say("#syncMsg",(rows.length||arows.length)?"Synced "+rows.length+" days and "+arows.length+" workouts."+w:"Garmin returned no data for those days. Make sure your watch has synced to the Garmin Connect app first."+w,!(rows.length||arows.length))
@@ -1309,6 +1438,7 @@ if(!n)return say("#fmsg","Give the food a name.",1);
 addFood({name:n,grams:null,kcal:v("#mk"),protein:v("#mp"),carbs:v("#mc"),fat:v("#mf"),fiber:v("#mb")});
 ["#mn","#mk","#mp","#mc","#mf","#mb"].forEach(function(id){$(id).value=""})};
 document.querySelectorAll("#pgDay .slicer button").forEach(function(b){b.onclick=function(){rangeN=+b.dataset.n;document.querySelectorAll("#pgDay .slicer button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});renderDay()}});
+$("#aprev").onclick=function(){gotoActDay(shift(actDay,-1))};$("#anext").onclick=function(){gotoActDay(shift(actDay,1))};$("#atodayBtn").onclick=function(){gotoActDay(iso(new Date()))};$("#adpick").onchange=function(){gotoActDay($("#adpick").value)};
 document.querySelectorAll("#actSlicer button").forEach(function(b){b.onclick=function(){actN=+b.dataset.a;document.querySelectorAll("#actSlicer button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});renderGarmin()}});
 
 $("#mealsave").onclick=saveMeal;$("#gsync").onclick=syncGarmin;
@@ -1337,9 +1467,7 @@ b.disabled=true;m.textContent="";
 var r=await sb.auth.signInWithPassword({email:email,password:pw});b.disabled=false;
 if(r.error){m.textContent="Sign in failed: "+r.error.message+". Check your email and password.";$("#pw").setAttribute("aria-invalid","true")}}
 $("#loginForm").onsubmit=function(e){e.preventDefault();login()};
-(function(){var mb=$("#motion"),on=false;try{on=localStorage.getItem("nourishPause")==="1"}catch(x){}
-function set(v){on=v;document.body.classList.toggle("paused",v);mb.setAttribute("aria-pressed",v);mb.textContent=v?"Play motion":"Pause motion";PAUSED=v;try{localStorage.setItem("nourishPause",v?"1":"0")}catch(x){}}
-set(on);mb.onclick=function(){set(!on)}})();
+try{localStorage.removeItem("nourishPause")}catch(x){}
 $("#out").onclick=function(){sb.auth.signOut()};
 async function start(){await Promise.all([loadProfile(),loadFoods(),loadGarmin(),loadHist(),loadMeals(),loadAllDays()]);renderAll();fillGDay();initReveal()}
 function onSession(s){
