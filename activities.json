@@ -1,5 +1,15 @@
 [
   {
+    "name": "Almada Walking",
+    "type": "walking",
+    "date": "2026-12-27 10:43",
+    "distance_km": 7.22,
+    "duration_min": 78.6,
+    "avg_hr": 110.0,
+    "elevation_m": 36,
+    "calories": 414
+  },
+  {
     "name": "HIIT",
     "type": "hiit",
     "date": "2026-12-21 18:03",
@@ -488,15 +498,5 @@
     "avg_hr": 120.0,
     "elevation_m": null,
     "calories": 253
-  },
-  {
-    "name": "Rotterdam Running",
-    "type": "running",
-    "date": "2026-07-28 18:59",
-    "distance_km": 5.02,
-    "duration_min": 33.6,
-    "avg_hr": 169.0,
-    "elevation_m": 4,
-    "calories": 346
   }
 ]
