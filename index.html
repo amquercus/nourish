@@ -573,6 +573,15 @@ h2 .num,h3 .num{font-family:var(--sans)!important;font-weight:700;text-shadow:no
 .wc{padding:8px 2px;text-align:center}.wc .wcl,.wc small{display:none}.wc b{font-size:15px}
 .wc.done::after{content:"✓";display:block;font:700 13px var(--sans)}}
 @media(max-width:600px){#wweek{grid-template-columns:auto 1fr auto}#wweek #wthis{grid-column:1/-1}.wlab h2{font-size:22px}.wst{min-width:0;width:100%}.wst input{width:100%}}
+
+/* runs */
+.wrun{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid #4E2A6888}
+.wrun input{width:96px}.wrun select{width:auto;min-width:150px}.wrn{font:700 16px var(--pixs);color:#FFF0FA;min-width:52px}
+#wrunsEd{margin:6px 0 4px}
+
+.wc.run{background:linear-gradient(160deg,#F3C969,#FFB067);box-shadow:0 4px 0 #A8702A;cursor:pointer;touch-action:auto}
+.wc.run b{font:400 18px var(--sans)}
+.wc.run.done{background:linear-gradient(160deg,#8EF0C2,#5EC8D8);box-shadow:0 4px 0 #2F8A6E}
 </style>
 </head>
 <body>
@@ -830,7 +839,8 @@ h2 .num,h3 .num{font-family:var(--sans)!important;font-weight:700;text-shadow:no
 </div>
 <p class="sub wblock"><span id="wBlock"></span> <b id="wProg"></b></p>
 <div class="wcal" id="wcal"></div>
-<p class="note">Drag a workout onto another day to move it, or use “Move to” in its details. Tap a workout to open it.</p>
+<p class="note">Drag a gym workout onto another day to move it, or use “Move to” in its details. Runs stay fixed on their days. Tap any card to open it.</p>
+<details class="wre" id="wrunsEd"><summary>Change run targets</summary><div id="wruns"></div></details>
 <div class="tpanel wdet" id="wdet"></div>
 <h2 class="tgh">Your strength</h2>
 <p class="sub">Updated from every workout you log, and used to suggest weights, including for new exercises in your next 12-week cycle.</p>
@@ -841,7 +851,7 @@ h2 .num,h3 .num{font-family:var(--sans)!important;font-weight:700;text-shadow:no
 <div class="foot">
 <h3 class="fh">How the program works</h3>
 <p>Every workout is full body: a squat, a hinge (deadlift-type), a push and a pull, plus an accessory and a core exercise. With 2 or more workouts a week, the pushes and pulls alternate between horizontal (bench press, rows) and vertical (overhead press, pulldowns), so each week covers legs, glutes, chest, back, shoulders, arms and core. With 1 workout a week, all four push and pull patterns go into that one session.</p>
-<p>The 12 weeks build towards heavier, lower-rep work: weeks 1–4 at 3 × 8–10, weeks 5–8 at 4 × 6–8, weeks 9–11 at 5 × 4–6, then a lighter week 12. After week 12 a new cycle starts with different exercises.</p>
+<p>Every week also has fixed runs: by default 5 km on Tuesday and 10 km on Sunday, which you can change under “Change run targets”. Gym days default to Monday, Wednesday, Thursday, Friday and Saturday (as many as you chose), and you can drag gym workouts anywhere. There is no separate calf exercise: calves work as part of squats, lunges and deadlifts.</p><p>The 12 weeks build towards heavier, lower-rep work: weeks 1–4 at 3 × 8–10, weeks 5–8 at 4 × 6–8, weeks 9–11 at 5 × 4–6, then a lighter week 12. After week 12 a new cycle starts with different exercises.</p>
 <h3 class="fh">Weight suggestions</h3>
 <p>Your first 3 workouts are for calibration: pick weights you could lift for 2 or 3 more reps than asked. After each workout, the site estimates your one-rep max for each exercise using the Epley formula, weight × (1 + reps ÷ 30), adding the reps you had left: about 4 if it felt easy, 2 if just right and 0 to 1 if hard. Each new workout counts for 60% of the estimate, so suggestions follow your real progress. When you complete every set at the top of the rep range and it didn’t feel hard, the next suggestion goes up by about 2.5%. Suggested weights aim for the top of the rep range with about 2 reps to spare, rounded to 2.5 kg for barbells and machines and 2 kg per dumbbell. For an exercise you haven’t done yet, the weight comes from your strength on the same movement (for example, your squat for a goblet squat) using rough ratios, so check and adjust it.</p>
 <p>This is a general program, not personal coaching. Learn each lift with good form first, warm up, and stop any exercise that causes pain. Speak to a doctor before starting if you have an injury or health condition.</p>
@@ -1497,10 +1507,10 @@ hpush:[["bench","Bench press","bb",1,"Chest, triceps, front shoulders"],["db_ben
 vpush:[["ohp","Overhead press","bb",1,"Shoulders, triceps"],["db_press","Seated dumbbell shoulder press","db",.4,"Shoulders, triceps"],["arnold","Arnold press","db",.35,"Shoulders"],["landmine","Landmine press","bb",.6,"Shoulders, upper chest"]],
 hpull:[["bb_row","Barbell row","bb",1,"Upper back, lats, biceps"],["db_row","One-arm dumbbell row","db",.5,"Lats, upper back"],["cable_row","Seated cable row","mc",1,"Mid back, lats"],["cs_row","Chest-supported dumbbell row","db",.45,"Upper back, rear shoulders"]],
 vpull:[["pulldown","Lat pulldown","mc",1,"Lats, biceps"],["n_pulldown","Neutral-grip pulldown","mc",1,"Lats, biceps"],["sa_pulldown","Single-arm cable pulldown","mc",.5,"Lats"],["pullup","Pull-up (assisted if needed)","bw",0,"Lats, biceps, grip"]],
-acc:[["calf","Standing calf raise","mc",0,"Calves"],["curl","Dumbbell biceps curl","db",0,"Biceps"],["pushdown","Triceps rope pushdown","mc",0,"Triceps"],["lat_raise","Dumbbell lateral raise","db",0,"Side shoulders"],["face_pull","Face pull","mc",0,"Rear shoulders, rotator cuff"],["leg_curl","Lying leg curl","mc",0,"Hamstrings"],["hammer","Hammer curl","db",0,"Biceps, forearms"],["glute_bridge","Single-leg glute bridge","bw",0,"Glutes"]],
+acc:[["rear_fly","Dumbbell rear-delt fly","db",0,"Rear shoulders, upper back"],["curl","Dumbbell biceps curl","db",0,"Biceps"],["pushdown","Triceps rope pushdown","mc",0,"Triceps"],["lat_raise","Dumbbell lateral raise","db",0,"Side shoulders"],["face_pull","Face pull","mc",0,"Rear shoulders, rotator cuff"],["leg_curl","Lying leg curl","mc",0,"Hamstrings"],["hammer","Hammer curl","db",0,"Biceps, forearms"],["glute_bridge","Single-leg glute bridge","bw",0,"Glutes"]],
 core:[["plank","Plank","t",0,"Core"],["dead_bug","Dead bug","bw",0,"Deep core"],["pallof","Pallof press","mc",0,"Obliques"],["knee_raise","Hanging knee raise","bw",0,"Abs, grip"],["side_plank","Side plank","t",0,"Obliques"],["cable_crunch","Cable crunch","mc",0,"Abs"]]};
 var PATN={squat:"Squat",hinge:"Hinge",hpush:"Horizontal push",vpush:"Vertical push",hpull:"Horizontal pull",vpull:"Vertical pull"},REF={squat:"back squat",hinge:"deadlift",hpush:"bench press",vpush:"overhead press",hpull:"barbell row",vpull:"lat pulldown"};
-var DEFD={1:[2],2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5]},FEEL={easy:4,good:2,hard:.5},STEP={bb:2.5,db:2,mc:2.5};
+var DEFD={1:[2],2:[0,3],3:[0,2,4],4:[0,2,3,5],5:[0,2,3,4,5]},FEEL={easy:4,good:2,hard:.5},STEP={bb:2.5,db:2,mc:2.5};
 var WDN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 function mondayOf(d){var x=fromIso(d),k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return iso(x)}
 function weekOf(d){return Math.floor((fromIso(mondayOf(d))-fromIso(WK.set.start_date))/(7*864e5)+.01)+1}
@@ -1518,16 +1528,31 @@ if(w<=4)return{s:3,lo:8,hi:10,u:"reps",b:"Base"};if(w<=8)return{s:4,lo:6,hi:8,u:
 return{s:3,lo:5,hi:5,u:"reps",b:"Lighter week",light:.85}}
 function blockOf(w){return w<=4?"Base: 3 × 8–10 on the main lifts":w<=8?"Build: 4 × 6–8 on the main lifts":w<=11?"Strength: 5 × 4–6 on the main lifts":"Lighter week: 3 × 5 at about 85% to recover before the next cycle"}
 function sKey(c,w,s){return c+"-"+w+"-"+s}
-function dayFor(w,s){var r=WK.sess[sKey(WK.set.cycle,w,s)];if(r&&r.day)return r.day;var d=(DEFD[WK.set.per_week]||[0])[s];return shift(WK.set.start_date,(w-1)*7+(d==null?s:d))}
+var RUN_DEF=[{slot:90,km:5,dow:1},{slot:91,km:10,dow:6}],RUNS=[];
+function setRuns(a){RUNS=(a||RUN_DEF).filter(function(r){return r&&+r.km>0&&r.dow>=0&&r.dow<=6}).map(function(r){return{slot:+r.slot,km:+r.km,dow:+r.dow,label:r1(+r.km)+" km run"}})}
+setRuns(null);
+async function saveRuns(a){var o={user_id:user.id,cycle:0,week:0,slot:99,completed:false,day:null,entries:[{runs:a.map(function(r){return{slot:r.slot,km:r.km,dow:r.dow}})}]};
+var r=await sb.from("workout_sessions").upsert(o,{onConflict:"user_id,cycle,week,slot"}).select().single();if(r.error){say("#wMsg",dbErr(r.error),1);return false}
+WK.sess[sKey(0,0,99)]=r.data||o;setRuns(o.entries[0].runs);learn();return true}
+function renderRunsEd(){var el=$("#wruns");if(!el)return;var a=RUNS.map(function(r){return{slot:r.slot,km:r.km,dow:r.dow}});
+var draw=function(){el.innerHTML=(a.length?a.map(function(r,i){return'<div class="wrun"><span class="wrn">Run '+(i+1)+'</span><label for="wrk_'+i+'" class="sr">Run '+(i+1)+' distance in km</label><input id="wrk_'+i+'" type="number" inputmode="decimal" min="1" max="60" step="0.5" value="'+r.km+'"><span>km on</span><label for="wrd_'+i+'" class="sr">Run '+(i+1)+' day</label><select id="wrd_'+i+'">'+WDN.map(function(n,j){return'<option value="'+j+'"'+(j===r.dow?" selected":"")+'>'+["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][j]+'</option>'}).join("")+'</select><button class="del" type="button" data-rm="'+i+'" aria-label="Remove run '+(i+1)+'">×</button></div>'}).join(""):'<p class="note">No runs. Add one below.</p>')+
+'<p class="wbtns">'+(a.length<4?'<button class="btn ghost" id="wradd" type="button">Add a run</button>':'')+'<button class="btn" id="wrsave" type="button">Save run targets</button></p><p class="note">Changes apply to every week of the program. Runs you’ve already completed keep the distance you logged.</p>';
+var sync=function(){a.forEach(function(r,i){r.km=+$("#wrk_"+i).value||r.km;r.dow=+$("#wrd_"+i).value})};
+el.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){sync();a.splice(+b.dataset.rm,1);draw()}});
+var ad=$("#wradd");if(ad)ad.onclick=function(){sync();var used=a.map(function(r){return r.slot}),sl=90;while(used.indexOf(sl)>=0)sl++;a.push({slot:sl,km:5,dow:3});draw()};
+$("#wrsave").onclick=async function(){sync();if(a.some(function(r){return!(r.km>0)}))return say("#wMsg","Give every run a distance.",1);if(await saveRuns(a)){WK.sel=null;renderWork();say("#wMsg","Run targets saved: "+(RUNS.length?RUNS.map(function(r){return r.label+" on "+["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][r.dow]}).join(", "):"no runs")+".")}}};
+draw()}
+function runOf(slot){for(var i=0;i<RUNS.length;i++)if(RUNS[i].slot===slot)return RUNS[i];return null}
+function dayFor(w,s){var rn=runOf(s);if(rn)return shift(WK.set.start_date,(w-1)*7+rn.dow);var r=WK.sess[sKey(WK.set.cycle,w,s)];if(r&&r.day)return r.day;var d=(DEFD[WK.set.per_week]||[0])[s];return shift(WK.set.start_date,(w-1)*7+(d==null?s:d))}
 function learn(){
-var est={},ps={},bw={},rows=Object.values(WK.sess).filter(function(r){return r.completed&&Array.isArray(r.entries)}).sort(function(a,b){return String(a.completed_at||a.day).localeCompare(String(b.completed_at||b.day))});
+var est={},ps={},bw={},allDone=Object.values(WK.sess).filter(function(r){return r.completed&&r.cycle>0}),rows=allDone.filter(function(r){return r.slot<90&&Array.isArray(r.entries)}).sort(function(a,b){return String(a.completed_at||a.day).localeCompare(String(b.completed_at||b.day))});
 rows.forEach(function(r){r.entries.forEach(function(e){var sets=(e.sets||[]).filter(function(x){return+x.r>0});if(!sets.length)return;
 if(e.eq==="bw"||e.eq==="t"){var av=sets.reduce(function(a,x){return a+(+x.r)},0)/sets.length;bw[e.key]={r:av,feel:e.feel||"good",hi:e.hi||0};return}
 var rir=FEEL[e.feel||"good"],obs=0;sets.forEach(function(x){var w=+x.w||0;if(w>0)obs=Math.max(obs,w*(1+Math.min(+x.r+rir,15)/30))});if(!obs)return;
 if(e.hi&&e.feel!=="hard"&&sets.every(function(x){return+x.r>=e.hi}))obs*=1.025;
 est[e.key]=est[e.key]?est[e.key]*.4+obs*.6:obs;if(e.f>0)ps[e.p]=est[e.key]/e.f})});
 WK.est=est;WK.ps=ps;WK.bw=bw;WK.nDone=rows.length;
-wDone={};rows.forEach(function(r){if(r.day)wDone[r.day]=1})}
+wDone={};allDone.forEach(function(r){var d=r.slot>=90&&WK.set&&runOf(r.slot)?dayFor(r.week,r.slot):r.day;if(d)wDone[d]=1})}
 function suggest1(x,sc){
 if(x.eq==="bw"||x.eq==="t"){var b=WK.bw[x.key];if(!b)return{r:sc.lo,src:"cal"};var r=Math.round(b.r);if(b.feel==="easy"&&r>=sc.hi)r=sc.hi+(x.eq==="t"?10:2);else if(b.feel==="hard")r=Math.max(sc.lo,r-1);else r=Math.min(r+1,sc.hi+(x.eq==="t"?15:4));return{r:Math.max(sc.lo,r),src:"log"}}
 var e=WK.est[x.key],src="log";if(!e&&x.f>0&&WK.ps[x.p]){e=WK.ps[x.p]*x.f;src="est"}
@@ -1540,6 +1565,7 @@ WK.ready=true;WK.set=a.data||null;WK.sess={};
 var b=await sb.from("workout_sessions").select("*");
 if(b.error){WK.ready=false;return}
 (b.data||[]).forEach(function(r){WK.sess[sKey(r.cycle,r.week,r.slot)]=r});
+var rc=WK.sess[sKey(0,0,99)];setRuns(rc&&rc.entries&&rc.entries[0]&&Array.isArray(rc.entries[0].runs)?rc.entries[0].runs:null);
 if(WK.set){var cw=weekOf(iso(new Date()));
 if(cw>12){var ns={user_id:user.id,per_week:WK.set.per_week,cycle:(+WK.set.cycle||1)+1,start_date:mondayOf(iso(new Date())),updated_at:new Date().toISOString()};var u=await sb.from("workout_settings").upsert(ns,{onConflict:"user_id"});if(!u.error){WK.set=ns;toast("New 12-week cycle: <b>cycle "+ns.cycle+"</b> with fresh exercises")}}
 WK.view=Math.min(12,Math.max(1,weekOf(iso(new Date()))))}
@@ -1579,14 +1605,36 @@ var ss=weekSessions(),cols="";
 for(var i=0;i<7;i++){var d=shift(mon,i),cards="";
 ss.forEach(function(s){if(dayFor(w,s.slot)!==d)return;var r=WK.sess[sKey(WK.set.cycle,w,s.slot)]||{},done=!!r.completed;
 cards+='<div class="wc'+(done?" done":"")+(WK.sel===s.slot?" sel":"")+'" data-slot="'+s.slot+'" tabindex="0" role="button" aria-pressed="'+(WK.sel===s.slot)+'"><b aria-hidden="true">'+"ABCDE"[s.slot]+'</b><span class="wcl" aria-hidden="true">'+s.label+'</span><small aria-hidden="true">'+(done?"✓ Done":s.ex.length+" exercises")+'</small><span class="sr">'+s.label+(done?", completed":", "+s.ex.length+" exercises")+', '+fmt(d,{weekday:"long"})+'</span></div>'});
+RUNS.forEach(function(rn){if(dayFor(w,rn.slot)!==d)return;var r=WK.sess[sKey(WK.set.cycle,w,rn.slot)]||{},done=!!r.completed;
+cards+='<div class="wc run'+(done?" done":"")+(WK.sel===rn.slot?" sel":"")+'" data-slot="'+rn.slot+'" tabindex="0" role="button" aria-pressed="'+(WK.sel===rn.slot)+'"><b aria-hidden="true">🏃</b><span class="wcl" aria-hidden="true">'+rn.label+'</span><small aria-hidden="true">'+(done?"✓ Done":"Fixed")+'</small><span class="sr">'+rn.label+(done?", completed":"")+', '+fmt(d,{weekday:"long"})+'</span></div>'});
 cols+='<div class="wcol'+(d===today?" today":"")+'" data-day="'+d+'"><div class="wdh"><span>'+WDN[i]+'</span><b class="num">'+fromIso(d).getDate()+'</b></div>'+cards+'</div>'}
 $("#wcal").innerHTML=cols;
 document.querySelectorAll("#wcal .wc").forEach(bindCard);
 var ndone=ss.filter(function(s){var r=WK.sess[sKey(WK.set.cycle,w,s.slot)];return r&&r.completed}).length;
-$("#wProg").innerHTML='<span class="num">'+ndone+'</span> of <span class="num">'+ss.length+'</span> workouts done this week';
-renderDetail();renderStrength()}
+var rdone=RUNS.filter(function(rn){var r=WK.sess[sKey(WK.set.cycle,w,rn.slot)];return r&&r.completed}).length;
+$("#wProg").innerHTML='<span class="num">'+ndone+'</span> of <span class="num">'+ss.length+'</span> gym workouts and <span class="num">'+rdone+'</span> of <span class="num">'+RUNS.length+'</span> runs done this week';
+renderDetail();renderStrength();renderRunsEd()}
+function renderRun(rn){
+var el=$("#wdet"),w=WK.view,r=WK.sess[sKey(WK.set.cycle,w,rn.slot)]||{},done=!!r.completed,d=dayFor(w,rn.slot),e=(r.entries&&r.entries[0])||{};
+var gr=gacts.filter(function(a){return a.day===d&&wtype(a.type)===0}).sort(function(a,b){return(+b.distance_km||0)-(+a.distance_km||0)})[0];
+var mins=e.min!=null?e.min:(gr&&gr.duration_min?Math.round(gr.duration_min):""),km=e.km!=null?e.km:(gr&&gr.distance_km?+(+gr.distance_km).toFixed(2):rn.km);
+var pace=(mins&&km)?mins/km:null,pf=function(p){var m=Math.floor(p),s2=Math.round((p-m)*60);if(s2===60){m++;s2=0}return m+":"+String(s2).padStart(2,"0")};
+var h='<div class="wdtop"><div><h3>'+rn.label+'</h3><p class="note" style="margin:2px 0 0">'+fromIso(d).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+' · every '+["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][rn.dow]+' (change it under “Change run targets”)</p></div></div>'+
+(gr?'<div class="sug wcalib"><span><b>Garmin recorded a run on this day:</b> <span class="num">'+r1(+gr.distance_km||0)+'</span> km'+(gr.duration_min?' in <span class="num">'+r0(gr.duration_min)+'</span> min':'')+'. The boxes below are filled in from it.</span></div>':'')+
+'<div class="exi"><p class="exm">Run <b>'+r1(rn.km)+' km</b> at an easy, conversational pace unless you’re racing. Easy running counts as low aerobic load in your Activity plan.</p>'+
+'<table class="wst"><tr><th>Distance (km)</th><th>Time (min)</th></tr><tr><td><input id="wr_km" type="number" inputmode="decimal" min="0" step="0.01" value="'+km+'" aria-label="Distance in km"'+(done?" disabled":"")+'></td><td><input id="wr_min" type="number" inputmode="decimal" min="0" step="1" value="'+mins+'" aria-label="Time in minutes"'+(done?" disabled":"")+'></td></tr></table>'+
+'<p class="note" id="wr_pace">'+(pace?'Pace: <b class="num">'+pf(pace)+'</b> min/km':'Add your time to see your pace (optional).')+'</p></div>'+
+'<p class="wbtns">'+(done?'<span class="wlock">🔒 Completed and locked</span><button class="btn ghost" id="wunlock" type="button">Unlock to edit</button>':'<button class="btn" id="wdone" type="button">Mark complete</button>')+'</p>';
+el.innerHTML=h;
+var rd=function(){return[{key:"run_"+rn.km,km:+($("#wr_km").value)||rn.km,min:+($("#wr_min").value)||null}]};
+var upd=function(){var k=+$("#wr_km").value,m=+$("#wr_min").value;$("#wr_pace").innerHTML=(k&&m)?'Pace: <b class="num">'+pf(m/k)+'</b> min/km':'Add your time to see your pace (optional).'};
+if(!done){$("#wr_km").oninput=upd;$("#wr_min").oninput=upd}
+var dn=$("#wdone");if(dn)dn.onclick=async function(){var wasActive=activeOn(d);dn.disabled=true;
+if(await saveSess(w,rn.slot,{entries:rd(),day:d,completed:true,completed_at:new Date().toISOString()})){renderGame();toast(rn.label+" done!"+(wasActive?"":" <b>+"+XP_ACT+" XP</b> active day"));confetti(110);say("#wMsg",rn.label+" completed and locked.");renderWork()}else dn.disabled=false};
+var ul=$("#wunlock");if(ul)ul.onclick=async function(){if(!confirm("Unlock this run to edit it?"))return;if(await saveSess(w,rn.slot,{completed:false,completed_at:null})){say("#wMsg","Unlocked.");renderWork()}}}
 function renderDetail(){
-var el=$("#wdet"),ss=weekSessions();if(WK.sel==null||!ss[WK.sel]){el.innerHTML='<p class="note" style="margin:0">Tap a workout in the calendar to see its exercises, sets, reps and suggested weights.</p>';return}
+var el=$("#wdet"),ss=weekSessions();if(WK.sel!=null&&runOf(WK.sel)){renderRun(runOf(WK.sel));return}
+if(WK.sel==null||!ss[WK.sel]){el.innerHTML='<p class="note" style="margin:0">Tap a workout in the calendar to see its exercises, sets, reps and suggested weights.</p>';return}
 var s=ss[WK.sel],w=WK.view,r=WK.sess[sKey(WK.set.cycle,w,s.slot)]||{},done=!!r.completed,d=dayFor(w,s.slot),mon=shift(WK.set.start_date,(w-1)*7),saved={};
 (r.entries||[]).forEach(function(e){saved[e.key]=e});
 var cal=WK.nDone<3&&!done,opts="";for(var i=0;i<7;i++){var dd=shift(mon,i);opts+='<option value="'+dd+'"'+(dd===d?" selected":"")+'>'+fromIso(dd).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})+'</option>'}
@@ -1620,7 +1668,7 @@ var wDrag=null;
 function bindCard(c){var slot=+c.dataset.slot;
 c.onclick=function(){if(wDrag&&wDrag.moved)return;WK.sel=WK.sel===slot?null:slot;renderWork();if(WK.sel!=null)setTimeout(function(){$("#wdet").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})},50)};
 c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}};
-if(c.classList.contains("done"))return;
+if(c.classList.contains("done")||c.classList.contains("run"))return;
 c.onpointerdown=function(e){if(e.button>0)return;wDrag={slot:slot,el:c,x:e.clientX,y:e.clientY,moved:false,ghost:null};try{c.setPointerCapture(e.pointerId)}catch(x){}};
 c.onpointermove=function(e){var g=wDrag;if(!g||g.el!==c)return;var dx=e.clientX-g.x,dy=e.clientY-g.y;
 if(!g.moved){if(Math.abs(dx)+Math.abs(dy)<8)return;g.moved=true;g.ghost=c.cloneNode(true);g.ghost.classList.add("ghost");var b=c.getBoundingClientRect();g.ghost.style.width=b.width+"px";g.ox=e.clientX-b.left;g.oy=e.clientY-b.top;document.body.appendChild(g.ghost);c.classList.add("lifting")}
