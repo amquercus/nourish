@@ -850,7 +850,7 @@ h2 .num,h3 .num{font-family:var(--sans)!important;font-weight:700;text-shadow:no
 </section>
 <div class="foot">
 <h3 class="fh">How the program works</h3>
-<p>Every workout is full body: a squat, a hinge (deadlift-type), a push and a pull, plus an accessory and a core exercise. With 2 or more workouts a week, the pushes and pulls alternate between horizontal (bench press, rows) and vertical (overhead press, pulldowns), so each week covers legs, glutes, chest, back, shoulders, arms and core. With 1 workout a week, all four push and pull patterns go into that one session.</p>
+<p>Every workout is full body and always covers six movements: a squat, a bend (hinge, deadlift-type), a push, a pull, a single-leg exercise (split squats, lunges, step-ups, single-leg deadlifts) and core. With 1 or 2 workouts a week, an arm or shoulder accessory is added. With 2 or more workouts a week, the pushes and pulls alternate between horizontal (bench press, rows) and vertical (overhead press, pulldowns), so each week covers legs, glutes, chest, back, shoulders, arms and core. With 1 workout a week, all four push and pull patterns go into that one session. Hip thrusts and glute bridges are left out.</p>
 <p>Every week also has fixed runs: by default 5 km on Tuesday and 10 km on Sunday, which you can change under “Change run targets”. Gym days default to Monday, Wednesday, Thursday, Friday and Saturday (as many as you chose), and you can drag gym workouts anywhere. There is no separate calf exercise: calves work as part of squats, lunges and deadlifts.</p><p>The 12 weeks build towards heavier, lower-rep work: weeks 1–4 at 3 × 8–10, weeks 5–8 at 4 × 6–8, weeks 9–11 at 5 × 4–6, then a lighter week 12. After week 12 a new cycle starts with different exercises.</p>
 <h3 class="fh">Weight suggestions</h3>
 <p>Your first 3 workouts are for calibration: pick weights you could lift for 2 or 3 more reps than asked. After each workout, the site estimates your one-rep max for each exercise using the Epley formula, weight × (1 + reps ÷ 30), adding the reps you had left: about 4 if it felt easy, 2 if just right and 0 to 1 if hard. Each new workout counts for 60% of the estimate, so suggestions follow your real progress. When you complete every set at the top of the rep range and it didn’t feel hard, the next suggestion goes up by about 2.5%. Suggested weights aim for the top of the rep range with about 2 reps to spare, rounded to 2.5 kg for barbells and machines and 2 kg per dumbbell. For an exercise you haven’t done yet, the weight comes from your strength on the same movement (for example, your squat for a goblet squat) using rough ratios, so check and adjust it.</p>
@@ -1501,15 +1501,16 @@ els.forEach(function(el){el.classList.add("rv");io.observe(el)})}
 /*W* workout program */
 var WK={set:null,sess:{},view:1,sel:null,ready:true,est:{},ps:{},bw:{},nDone:0},wDone={};
 var LIB={
-squat:[["back_squat","Back squat","bb",1,"Quads, glutes"],["goblet_squat","Goblet squat","db",.35,"Quads, glutes, core"],["front_squat","Front squat","bb",.8,"Quads, upper back"],["leg_press","Leg press","mc",1.6,"Quads, glutes"],["split_squat","Bulgarian split squat","db",.3,"Quads, glutes, balance"],["hack_squat","Hack squat","mc",1.1,"Quads"]],
-hinge:[["rdl","Romanian deadlift","bb",.75,"Hamstrings, glutes, lower back"],["hip_thrust","Hip thrust","bb",1,"Glutes, hamstrings"],["deadlift","Deadlift","bb",1,"Glutes, hamstrings, back, grip"],["sl_rdl","Single-leg Romanian deadlift","db",.25,"Hamstrings, glutes, balance"],["trap_dl","Trap-bar deadlift","bb",1.05,"Glutes, quads, back"],["good_morning","Good morning","bb",.45,"Hamstrings, lower back"]],
+squat:[["back_squat","Back squat","bb",1,"Quads, glutes"],["goblet_squat","Goblet squat","db",.35,"Quads, glutes, core"],["front_squat","Front squat","bb",.8,"Quads, upper back"],["leg_press","Leg press","mc",1.6,"Quads, glutes"],["smith_squat","Smith machine squat","mc",.9,"Quads, glutes"],["hack_squat","Hack squat","mc",1.1,"Quads"]],
+hinge:[["rdl","Romanian deadlift","bb",.75,"Hamstrings, glutes, lower back"],["db_rdl","Dumbbell Romanian deadlift","db",.3,"Hamstrings, glutes"],["deadlift","Deadlift","bb",1,"Glutes, hamstrings, back, grip"],["pull_through","Cable pull-through","mc",.35,"Glutes, hamstrings"],["trap_dl","Trap-bar deadlift","bb",1.05,"Glutes, quads, back"],["good_morning","Good morning","bb",.45,"Hamstrings, lower back"]],
 hpush:[["bench","Bench press","bb",1,"Chest, triceps, front shoulders"],["db_bench","Dumbbell bench press","db",.4,"Chest, triceps"],["incline_db","Incline dumbbell press","db",.35,"Upper chest, shoulders"],["machine_press","Machine chest press","mc",.9,"Chest, triceps"],["pushup","Push-up","bw",0,"Chest, triceps, core"]],
 vpush:[["ohp","Overhead press","bb",1,"Shoulders, triceps"],["db_press","Seated dumbbell shoulder press","db",.4,"Shoulders, triceps"],["arnold","Arnold press","db",.35,"Shoulders"],["landmine","Landmine press","bb",.6,"Shoulders, upper chest"]],
 hpull:[["bb_row","Barbell row","bb",1,"Upper back, lats, biceps"],["db_row","One-arm dumbbell row","db",.5,"Lats, upper back"],["cable_row","Seated cable row","mc",1,"Mid back, lats"],["cs_row","Chest-supported dumbbell row","db",.45,"Upper back, rear shoulders"]],
 vpull:[["pulldown","Lat pulldown","mc",1,"Lats, biceps"],["n_pulldown","Neutral-grip pulldown","mc",1,"Lats, biceps"],["sa_pulldown","Single-arm cable pulldown","mc",.5,"Lats"],["pullup","Pull-up (assisted if needed)","bw",0,"Lats, biceps, grip"]],
-acc:[["rear_fly","Dumbbell rear-delt fly","db",0,"Rear shoulders, upper back"],["curl","Dumbbell biceps curl","db",0,"Biceps"],["pushdown","Triceps rope pushdown","mc",0,"Triceps"],["lat_raise","Dumbbell lateral raise","db",0,"Side shoulders"],["face_pull","Face pull","mc",0,"Rear shoulders, rotator cuff"],["leg_curl","Lying leg curl","mc",0,"Hamstrings"],["hammer","Hammer curl","db",0,"Biceps, forearms"],["glute_bridge","Single-leg glute bridge","bw",0,"Glutes"]],
+single:[["split_squat","Bulgarian split squat","db",.3,"Quads, glutes, balance"],["rev_lunge","Reverse lunge","db",.3,"Quads, glutes, balance"],["step_up","Dumbbell step-up","db",.28,"Quads, glutes"],["sl_rdl","Single-leg Romanian deadlift","db",.25,"Hamstrings, glutes, balance"],["walk_lunge","Walking lunge","db",.3,"Quads, glutes, balance"],["sl_press","Single-leg leg press","mc",.8,"Quads, glutes"]],
+acc:[["rear_fly","Dumbbell rear-delt fly","db",0,"Rear shoulders, upper back"],["curl","Dumbbell biceps curl","db",0,"Biceps"],["pushdown","Triceps rope pushdown","mc",0,"Triceps"],["lat_raise","Dumbbell lateral raise","db",0,"Side shoulders"],["face_pull","Face pull","mc",0,"Rear shoulders, rotator cuff"],["leg_curl","Lying leg curl","mc",0,"Hamstrings"],["hammer","Hammer curl","db",0,"Biceps, forearms"],["oh_ext","Overhead dumbbell triceps extension","db",0,"Triceps"]],
 core:[["plank","Plank","t",0,"Core"],["dead_bug","Dead bug","bw",0,"Deep core"],["pallof","Pallof press","mc",0,"Obliques"],["knee_raise","Hanging knee raise","bw",0,"Abs, grip"],["side_plank","Side plank","t",0,"Obliques"],["cable_crunch","Cable crunch","mc",0,"Abs"]]};
-var PATN={squat:"Squat",hinge:"Hinge",hpush:"Horizontal push",vpush:"Vertical push",hpull:"Horizontal pull",vpull:"Vertical pull"},REF={squat:"back squat",hinge:"deadlift",hpush:"bench press",vpush:"overhead press",hpull:"barbell row",vpull:"lat pulldown"};
+var PATN={squat:"Squat",hinge:"Hinge",single:"Single leg",hpush:"Horizontal push",vpush:"Vertical push",hpull:"Horizontal pull",vpull:"Vertical pull"},REF={squat:"back squat",single:"back squat",hinge:"deadlift",hpush:"bench press",vpush:"overhead press",hpull:"barbell row",vpull:"lat pulldown"};
 var DEFD={1:[2],2:[0,3],3:[0,2,4],4:[0,2,3,5],5:[0,2,3,4,5]},FEEL={easy:4,good:2,hard:.5},STEP={bb:2.5,db:2,mc:2.5};
 var WDN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 function mondayOf(d){var x=fromIso(d),k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return iso(x)}
@@ -1517,12 +1518,13 @@ function weekOf(d){return Math.floor((fromIso(mondayOf(d))-fromIso(WK.set.start_
 function exInfo(p,i){var L=LIB[p],e=L[((i%L.length)+L.length)%L.length];return{p:p,key:e[0],name:e[1],eq:e[2],f:e[3],mus:e[4]}}
 function buildWeek(n,c){var out=[],off=(c-1)*n;
 for(var k=0;k<n;k++){var ex=[exInfo("squat",k+off)];
-if(n===1){var o=c-1;ex.push(exInfo("hpush",o),exInfo("hinge",o),exInfo("vpull",o),exInfo("vpush",o),exInfo("hpull",o),exInfo("core",o))}
+if(n===1){var o=c-1;ex.push(exInfo("hpush",o),exInfo("hinge",o),exInfo("vpull",o),exInfo("single",o),exInfo("vpush",o),exInfo("hpull",o),exInfo("core",o))}
 else{var a=k%2===0,pp=a?"hpush":"vpush",pl=a?"vpull":"hpull",idx=Math.floor(k/2)+(c-1)*Math.ceil(n/2);
-ex.push(exInfo(pp,idx),exInfo("hinge",k+off),exInfo(pl,idx),exInfo("acc",k*2+off*2),exInfo("core",k+off))}
+ex.push(exInfo(pp,idx),exInfo("hinge",k+off),exInfo(pl,idx),exInfo("single",k+off));if(n<=2)ex.push(exInfo("acc",k*2+off*2));ex.push(exInfo("core",k+off))}
 out.push({slot:k,label:"Workout "+"ABCDE"[k],ex:ex})}return out}
 function scheme(w,x){
 if(x.p==="acc")return{s:w===12?2:3,lo:10,hi:12,u:"reps"};
+if(x.p==="single"){if(w===12)return{s:2,lo:8,hi:8,u:"reps per leg",light:.85};return w<=4?{s:3,lo:8,hi:10,u:"reps per leg"}:w<=8?{s:3,lo:8,hi:10,u:"reps per leg"}:{s:4,lo:6,hi:8,u:"reps per leg"}}
 if(x.p==="core")return x.eq==="t"?{s:3,lo:30,hi:45,u:"seconds"}:{s:3,lo:10,hi:15,u:"reps"};
 if(w<=4)return{s:3,lo:8,hi:10,u:"reps",b:"Base"};if(w<=8)return{s:4,lo:6,hi:8,u:"reps",b:"Build"};if(w<=11)return{s:5,lo:4,hi:6,u:"reps",b:"Strength"};
 return{s:3,lo:5,hi:5,u:"reps",b:"Lighter week",light:.85}}
@@ -1555,7 +1557,7 @@ WK.est=est;WK.ps=ps;WK.bw=bw;WK.nDone=rows.length;
 wDone={};allDone.forEach(function(r){var d=r.slot>=90&&WK.set&&runOf(r.slot)?dayFor(r.week,r.slot):r.day;if(d)wDone[d]=1})}
 function suggest1(x,sc){
 if(x.eq==="bw"||x.eq==="t"){var b=WK.bw[x.key];if(!b)return{r:sc.lo,src:"cal"};var r=Math.round(b.r);if(b.feel==="easy"&&r>=sc.hi)r=sc.hi+(x.eq==="t"?10:2);else if(b.feel==="hard")r=Math.max(sc.lo,r-1);else r=Math.min(r+1,sc.hi+(x.eq==="t"?15:4));return{r:Math.max(sc.lo,r),src:"log"}}
-var e=WK.est[x.key],src="log";if(!e&&x.f>0&&WK.ps[x.p]){e=WK.ps[x.p]*x.f;src="est"}
+var e=WK.est[x.key],src="log",pb=WK.ps[x.p]||(x.p==="single"?WK.ps.squat:null);if(!e&&x.f>0&&pb){e=pb*x.f;src="est"}
 if(!e)return{w:null,r:sc.hi,src:"cal"};
 var w=e/(1+(sc.hi+2)/30)*(sc.light||1),st=STEP[x.eq]||2.5;w=Math.max(st,Math.round(w/st)*st);return{w:w,r:sc.hi,src:src}}
 async function loadWork(){
@@ -1600,7 +1602,7 @@ var fmt=function(d,o){return fromIso(d).toLocaleDateString("en-GB",o)};
 $("#wLabel").innerHTML='Week <span class="num">'+w+'</span> of <span class="num">12</span>';
 $("#wRange").textContent=fmt(mon,{day:"numeric",month:"short"})+" – "+fmt(sun,{day:"numeric",month:"short",year:"numeric"})+" · cycle "+WK.set.cycle+(w===cw?" · this week":"");
 $("#wprev").disabled=w<=1;$("#wnext").disabled=w>=12;$("#wthis").disabled=w===cw||cw<1||cw>12;
-$("#wBlock").textContent=blockOf(w)+". Accessories 3 × 10–12, core 3 sets.";
+$("#wBlock").textContent=blockOf(w)+". Single-leg work 3 × 8–10 per leg (4 × 6–8 from week 9)"+(+WK.set.per_week<=2?", accessories 3 × 10–12":"")+", core 3 sets.";
 var ss=weekSessions(),cols="";
 for(var i=0;i<7;i++){var d=shift(mon,i),cards="";
 ss.forEach(function(s){if(dayFor(w,s.slot)!==d)return;var r=WK.sess[sKey(WK.set.cycle,w,s.slot)]||{},done=!!r.completed;
@@ -1642,14 +1644,14 @@ var h='<div class="wdtop"><div><h3>'+s.label+' · full body</h3><p class="note" 
 '<div class="wmove"><label for="wmv">Move to</label><select id="wmv"'+(done?" disabled":"")+'>'+opts+'</select></div></div>';
 if(cal)h+='<div class="sug wcalib"><span><b>Calibration workout '+(WK.nDone+1)+' of 3.</b> Pick weights you could lift for 2 or 3 more reps than asked, and enter what you actually did. Your next suggestions are worked out from these.</span></div>';
 h+=s.ex.map(function(x,i){var sc=scheme(w,x),sg=suggest1(x,sc),sv=saved[x.key],bwx=x.eq==="bw"||x.eq==="t";
-var sug=bwx?('Aim for <b>'+sg.r+' '+sc.u+'</b> per set'):(sg.w?'Suggested <b>'+r1(sg.w)+' kg</b>'+(x.eq==="db"?' per dumbbell':'')+' for '+sc.hi+' reps':'<b>No suggestion yet</b>: choose a weight you could lift '+(sc.hi+2)+' to '+(sc.hi+3)+' times');
-var src=sg.src==="log"?"from your log":sg.src==="est"?"estimated from your "+PATN[x.p].toLowerCase()+" strength, check and adjust":"calibration";
+var sug=bwx?('Aim for <b>'+sg.r+' '+sc.u+'</b> per set'):(sg.w?'Suggested <b>'+r1(sg.w)+' kg</b>'+(x.eq==="db"?' per dumbbell':'')+' for '+sc.hi+' '+(sc.u==="reps per leg"?"reps per leg":"reps"):'<b>No suggestion yet</b>: choose a weight you could lift '+(sc.hi+2)+' to '+(sc.hi+3)+' times');
+var src=sg.src==="log"?"from your log":sg.src==="est"?"estimated from your "+(x.p==="single"&&!WK.ps.single?"squat":PATN[x.p].toLowerCase())+" strength, check and adjust":"calibration";
 var rows="";for(var j=0;j<sc.s;j++){var st=sv&&sv.sets&&sv.sets[j]||{},wv=st.w!=null?st.w:(sg.w||""),rv=st.r!=null?st.r:(bwx?sg.r:sc.hi);
 rows+='<tr><td class="num">'+(j+1)+'</td>'+(bwx?'':'<td><input id="ws_'+i+'_'+j+'_w" type="number" inputmode="decimal" min="0" step="0.5" value="'+(wv===""?"":wv)+'" aria-label="'+esc(x.name)+' set '+(j+1)+' weight in kg"'+(done?" disabled":"")+'></td>')+'<td><input id="ws_'+i+'_'+j+'_r" type="number" inputmode="numeric" min="0" step="1" value="'+rv+'" aria-label="'+esc(x.name)+' set '+(j+1)+' '+sc.u+'"'+(done?" disabled":"")+'></td></tr>'}
 var fe=(sv&&sv.feel)||"good",feel=["easy","good","hard"].map(function(f){return'<label class="fl2"><input type="radio" name="wf_'+i+'" value="'+f+'"'+(fe===f?" checked":"")+(done?" disabled":"")+'> '+(f==="easy"?"Easy":f==="good"?"Just right":"Hard")+'</label>'}).join("");
 return'<div class="exi"><div class="exh"><span class="exn"><span class="rk">'+(i+1)+'</span><b>'+esc(x.name)+'</b></span><span class="mus">'+esc(x.mus)+'</span></div>'+
 '<p class="exm"><span class="num">'+sc.s+'</span> sets × <span class="num">'+sc.lo+(sc.hi!==sc.lo?'–'+sc.hi:'')+'</span> '+sc.u+' · '+sug+' <small>('+src+')</small></p>'+
-'<table class="wst"><tr><th>Set</th>'+(bwx?'':'<th>kg</th>')+'<th>'+(sc.u==="seconds"?"Seconds":"Reps")+'</th></tr>'+rows+'</table>'+
+'<table class="wst"><tr><th>Set</th>'+(bwx?'':'<th>kg</th>')+'<th>'+(sc.u==="seconds"?"Seconds":sc.u==="reps per leg"?"Reps per leg":"Reps")+'</th></tr>'+rows+'</table>'+
 '<fieldset class="feel"'+(done?" disabled":"")+'><legend>How did it feel?</legend>'+feel+'</fieldset></div>'}).join("");
 h+='<p class="wbtns">'+(done?'<span class="wlock">🔒 Completed and locked</span><button class="btn ghost" id="wunlock" type="button">Unlock to edit</button>':'<button class="btn ghost" id="wsave" type="button">Save progress</button><button class="btn" id="wdone" type="button">Mark complete</button>')+'</p>';
 el.innerHTML=h;
